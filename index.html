@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanessa & Thiago · 01.10.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300..900;1,400..700&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{
+  --paper:#F7F3EC; --paper2:#FFFFFF; --paper3:#F2ECE1; --paper4:#FBF8F2;
+  --ink:#2E2A33; --inkSoft:#6B6472; --inkFaint:#9C94A2;
+  --line:#E7DFD2; --lineSoft:#F0E9DD;
+  --acc:#7E6BB8; --accSoft:#ECE7F7; --accPuro:#B8A9DB; --accDeep:#5F4E93;
+  --lav:#8E7CC3;   --lavSoft:#ECE7F7;  --lavPuro:#B8A9DB;
+  --rose:#C4738F;  --roseSoft:#FAE7ED;  --rosaPuro:#F0C4D0;
+  --ocean:#4E8299; --oceanSoft:#E2EEF3; --oceanPuro:#A4CAD8;
+  --verde:#6B8360; --verdeSoft:#E8EFE4; --verdePuro:#93A889;
+  --shadow:0 1px 2px rgba(46,42,51,.05), 0 14px 34px -20px rgba(46,42,51,.28);
+  --shadowSoft:0 1px 2px rgba(46,42,51,.04), 0 8px 22px -16px rgba(46,42,51,.18);
+  --r:18px; --rSm:12px;
+}
+html[data-tema="noite"]{
+  --paper:#161320; --paper2:#211D2E; --paper3:#1B1826; --paper4:#241F32;
+  --ink:#F3EFF7; --inkSoft:#B2AAC0; --inkFaint:#837B95;
+  --line:#312C42; --lineSoft:#282338;
+  --acc:#C2B1F0; --accSoft:#2C2647; --accPuro:#9E8BD6; --accDeep:#D8CBF5;
+  --lav:#C2B1F0;  --lavSoft:#2C2647;  --lavPuro:#9E8BD6;
+  --rose:#EEA8BC; --roseSoft:#38242F; --rosaPuro:#C77E96;
+  --ocean:#8FC3DA; --oceanSoft:#1D2E37; --oceanPuro:#6BA0B6;
+  --verde:#ABC59F; --verdeSoft:#212D1E; --verdePuro:#7E9A72;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 16px 40px -22px rgba(0,0,0,.85);
+  --shadowSoft:0 1px 2px rgba(0,0,0,.3), 0 10px 26px -18px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 460px at 50% -180px, var(--accSoft), transparent 70%),
+    var(--paper);
+  color:var(--ink);
+  font-family:'Mulish',system-ui,-apple-system,Segoe UI,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:64px; transition:background .5s ease, color .5s ease;
+}
+h1,h2,h3{font-weight:800; margin:0; letter-spacing:-.01em}
+.serif{font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; letter-spacing:.01em}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; text-align:left}
+input,select,textarea{font-family:inherit; font-size:15px; color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:8px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums}
+.wrap{max-width:880px; margin:0 auto; padding:0 16px}
+svg{display:block}
+.gate{position:fixed; inset:0; z-index:400; display:none; place-items:center;
+  background:radial-gradient(900px 480px at 50% 8%, var(--accSoft), var(--paper) 70%); padding:24px}
+.gate.on{display:grid}
+.gateCard{width:100%; max-width:360px; background:var(--paper2); border:1px solid var(--line);
+  border-radius:24px; padding:30px 24px; box-shadow:var(--shadow); text-align:center; animation:pop .4s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{transform:translateY(14px) scale(.98); opacity:0}to{transform:none; opacity:1}}
+.gateCard .serif{font-size:30px; line-height:1.05; margin-top:14px}
+.gateCard .serif em{font-style:italic; color:var(--acc)}
+.gateSub{font-size:13px; color:var(--inkSoft); margin-top:8px; line-height:1.5}
+.pinRow{display:flex; gap:10px; justify-content:center; margin:22px 0 6px}
+.pinDot{width:14px; height:14px; border-radius:50%; border:1.5px solid var(--line); background:var(--paper3); transition:.2s}
+.pinDot.on{background:var(--acc); border-color:var(--acc); transform:scale(1.08)}
+.keys{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px}
+.key{height:52px; border-radius:14px; background:var(--paper3); border:1px solid var(--line);
+  font-size:20px; font-weight:700; display:grid; place-items:center; transition:transform .1s, background .2s}
+.key:active{transform:scale(.95); background:var(--accSoft)}
+.key.fn{font-size:13px; font-weight:600; color:var(--inkSoft)}
+.gateErr{color:var(--rose); font-size:12.5px; min-height:16px; margin-top:10px}
+.gateField{margin-top:14px; text-align:left}
+.gateField label{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--inkFaint); font-weight:700}
+.gateField input{width:100%; margin-top:6px; padding:11px 13px; border-radius:12px; border:1px solid var(--line); background:var(--paper3)}
+.gateFoot{margin-top:16px; font-size:11.5px; color:var(--inkFaint); line-height:1.5}
+.gateSwitch{margin-top:12px; font-size:12.5px; color:var(--acc); font-weight:700; text-align:center; cursor:pointer}
+.app{display:none}
+.app.on{display:block}
+header.top{padding:26px 0 6px; text-align:center; position:relative}
+.topActions{position:absolute; top:22px; right:0; display:flex; gap:8px}
+.iconBtn{width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--paper2);
+  display:grid; place-items:center; box-shadow:var(--shadowSoft); transition:transform .12s}
+.iconBtn:active{transform:scale(.92)}
+.mark{width:118px; height:118px; margin:0 auto 8px}
+.nomes{font-size:34px; line-height:1.05; margin-top:2px}
+.nomes em{font-style:italic; color:var(--acc); font-weight:600}
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--acc); font-weight:600; margin-top:10px}
+.factRow{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+.fact{display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius:999px;
+  background:var(--paper2); border:1px solid var(--line); box-shadow:var(--shadowSoft); font-size:13px; color:var(--ink)}
+.fact svg{width:15px; height:15px; color:var(--acc); flex:none}
+.fact.edit{cursor:pointer}
+.fact.edit:hover{border-color:var(--acc)}
+.fact .lbl{font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--inkFaint); margin-right:1px}
+nav.tabs{position:sticky; top:0; z-index:40; margin-top:20px;
+  background:color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid var(--line)}
+.tabsInner{display:flex; gap:5px; overflow-x:auto; padding:10px 16px; max-width:880px; margin:0 auto; scrollbar-width:none}
+.tabsInner::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap; padding:8px 15px; border-radius:999px; font-size:13.5px; font-weight:700; color:var(--inkSoft);
+  border:1px solid transparent; display:flex; align-items:center; gap:7px; transition:.2s}
+.tab .tdot{width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.5}
+.tab[aria-selected="true"]{color:var(--ink); background:var(--paper2); border-color:var(--line); box-shadow:var(--shadowSoft)}
+.tab[data-view="cockpit"][aria-selected="true"]{color:var(--accDeep)}
+.tab[data-view="jornada"][aria-selected="true"]{color:var(--lav)}
+.tab[data-view="orcamento"][aria-selected="true"]{color:var(--verde)}
+.tab[data-view="contratos"][aria-selected="true"]{color:var(--ocean)}
+.tab[data-view="identidade"][aria-selected="true"]{color:var(--rose)}
+.tab[data-view="ajustes"][aria-selected="true"]{color:var(--inkSoft)}
+.card{background:var(--paper2); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-top:14px; box-shadow:var(--shadowSoft)}
+.card.accent{border-top:3px solid var(--acc)}
+.cardTitle{font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.cardTitle .ico{width:20px; height:20px; color:var(--acc)}
+.hint{font-size:12.5px; color:var(--inkSoft); margin-top:6px; line-height:1.55}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border-radius:999px;
+  font-size:13.5px; font-weight:800; background:var(--ink); color:var(--paper); transition:transform .12s, filter .2s; box-shadow:var(--shadowSoft)}
+.btn:active{transform:scale(.97)}
+.btn.acc{background:linear-gradient(135deg,var(--accPuro),var(--accDeep)); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:700; box-shadow:none}
+.btn.soft{background:var(--accSoft); color:var(--accDeep); font-weight:800; box-shadow:none}
+.btn.wide{width:100%}
+.btn svg{width:16px; height:16px}
+.btnRow{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
+.kpis{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+.kpi{position:relative; background:var(--paper2); border:1px solid var(--line); border-radius:var(--r);
+  padding:16px; box-shadow:var(--shadowSoft); overflow:hidden}
+.kpi .kpiHead{display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace;
+  font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--inkFaint); font-weight:600}
+.kpi .kpiHead .b{width:9px; height:9px; border-radius:3px}
+.kpiBig{font-size:38px; font-weight:900; line-height:1; margin-top:12px; letter-spacing:-.02em}
+.kpiSub{font-size:12px; color:var(--inkSoft); margin-top:6px}
+.seg{display:flex; gap:4px; margin-top:14px}
+.seg i{flex:1; height:12px; border-radius:4px; background:var(--lineSoft); transition:background .4s ease}
+.kpi.j .seg i.on{background:var(--lavPuro)}
+.kpi.j .seg i.half{background:var(--oceanPuro)}
+.kpi.o .seg i.on{background:var(--verdePuro)}
+.kpi.o .seg i.half{background:var(--accPuro)}
+.kpi.o .seg i.over{background:var(--rosaPuro)}
+.statRow{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+.mini{background:var(--paper4); border:1px solid var(--line); border-radius:var(--rSm); padding:11px 12px}
+.mini .k{font-family:'JetBrains Mono',monospace; font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--inkFaint); font-weight:600}
+.mini .v{font-size:17px; font-weight:800; margin-top:5px; line-height:1.05}
+.mini .s{font-size:10.5px; color:var(--inkSoft); margin-top:2px}
+.filters{display:flex; gap:7px; overflow-x:auto; padding:16px 0 4px; scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{white-space:nowrap; padding:7px 13px; border-radius:999px; border:1px solid var(--line);
+  font-size:12.5px; font-weight:700; color:var(--inkSoft); background:var(--paper2)}
+.fchip[aria-pressed="true"]{border-color:var(--ink); color:var(--ink); background:var(--paper2)}
+.fchip .n{font-family:'JetBrains Mono',monospace; font-size:11px; opacity:.55; margin-left:5px}
+.frente{background:var(--paper2); border:1px solid var(--line); border-radius:var(--r); margin-top:11px; overflow:hidden; box-shadow:var(--shadowSoft)}
+.fhead{display:flex; align-items:center; gap:13px; padding:14px 15px; width:100%}
+.code{flex:none; width:40px; height:40px; border-radius:13px; display:grid; place-items:center;
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.04em}
+.h-lav{background:var(--lavSoft); color:var(--lav)} .h-rose{background:var(--roseSoft); color:var(--rose)}
+.h-ocean{background:var(--oceanSoft); color:var(--ocean)} .h-verde{background:var(--verdeSoft); color:var(--verde)}
+.fmeta{flex:1; min-width:0}
+.fname{font-size:16px; font-weight:800}
+.fjanela{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--inkFaint); margin-top:3px;
+  letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fjanela b{font-weight:600}
+.fjanela .aberta{color:var(--verde)} .fjanela .futura{color:var(--ocean)} .fjanela .vencida{color:var(--rose)}
+.fpct{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--inkSoft); flex:none; font-weight:600}
+.chev{flex:none; color:var(--inkFaint); transition:transform .25s; width:16px; height:16px}
+.frente.open .chev{transform:rotate(90deg)}
+.fbarWrap{display:flex; height:4px}
+.ftasks{padding:0 15px 14px; display:none}
+.frente.open .ftasks{display:block}
+.fdesc{font-size:12px; color:var(--inkSoft); padding:11px 0 4px; font-style:italic}
+.task{padding:13px 0; border-top:1px solid var(--lineSoft)}
+.taskMain{display:flex; gap:11px; align-items:flex-start}
+.taskMain .body{flex:1; min-width:0}
+.ttitle{font-size:14px; line-height:1.4; font-weight:600}
+.s-feito .ttitle{color:var(--inkFaint)}
+.s-cancelado .ttitle{color:var(--inkFaint); text-decoration:line-through}
+.tnote{font-size:12px; color:var(--inkSoft); margin-top:3px; line-height:1.45}
+.tmeta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px}
+.segStatus{display:flex; gap:4px; flex:none; background:var(--paper4); border:1px solid var(--line); border-radius:999px; padding:3px}
+.segStatus button{width:30px; height:26px; border-radius:999px; display:grid; place-items:center; color:var(--inkFaint); transition:.15s}
+.segStatus button svg{width:15px; height:15px}
+.segStatus button[aria-pressed="true"].b-nao{background:var(--lineSoft); color:var(--ink)}
+.segStatus button[aria-pressed="true"].b-and{background:var(--oceanSoft); color:var(--ocean)}
+.segStatus button[aria-pressed="true"].b-feito{background:var(--verdeSoft); color:var(--verde)}
+.segStatus button[aria-pressed="true"].b-canc{background:var(--roseSoft); color:var(--rose)}
+.comBox{margin-top:9px; display:flex; gap:7px; align-items:flex-start}
+.comBox textarea{flex:1; min-height:38px; max-height:150px; padding:8px 11px; border-radius:11px;
+  border:1px solid var(--line); background:var(--paper4); font-size:12.5px; line-height:1.45; resize:vertical}
+.comBox textarea::placeholder{color:var(--inkFaint)}
+.pill{font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.06em; text-transform:uppercase;
+  padding:3px 9px; border-radius:999px; background:var(--lineSoft); color:var(--inkSoft); font-weight:600}
+.pill.atrasada{background:var(--roseSoft); color:var(--rose)} .pill.agora{background:var(--accSoft); color:var(--accDeep)}
+.pill.breve{background:var(--oceanSoft); color:var(--ocean)}
+.pill.quem{background:transparent; border:1px solid var(--lav); color:var(--lav)}
+.pill.st-and{background:var(--oceanSoft); color:var(--ocean)} .pill.st-feito{background:var(--verdeSoft); color:var(--verde)}
+.pill.st-canc{background:var(--lineSoft); color:var(--inkFaint)}
+.quemSel{font-size:11.5px; color:var(--inkSoft); background:var(--paper4); border:1px solid var(--line);
+  border-radius:999px; padding:4px 10px}
+.catRow{padding:13px 0; border-top:1px solid var(--lineSoft)}
+.catTop{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.catName{font-size:14px; font-weight:700}
+.catVals{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--inkSoft)}
+.track{height:8px; background:var(--lineSoft); border-radius:5px; margin-top:10px; overflow:hidden; position:relative}
+.track i{position:absolute; left:0; top:0; height:100%; border-radius:5px; transition:width .5s ease}
+.track i.contratado{background:var(--oceanPuro)} .track i.pago{background:var(--verdePuro)}
+.track.over i.contratado{background:var(--rosaPuro)} .track.over i.pago{background:var(--rose)}
+.catEdit{width:110px; text-align:right; background:var(--paper4); border:1px solid var(--line); border-radius:11px;
+  padding:8px 11px; font-family:'JetBrains Mono',monospace; font-size:12px; flex:none}
+.catActions{display:flex; align-items:center; gap:6px; flex:none}
+.catBtn{width:32px; height:32px; border-radius:10px; border:1px solid var(--line); background:var(--paper4);
+  display:grid; place-items:center; color:var(--inkSoft); flex:none; transition:.15s}
+.catBtn svg{width:15px; height:15px}
+.catBtn:active{transform:scale(.92); background:var(--lineSoft)}
+.catBtn.del{color:var(--rose)}
+/* itens (contratos/parcelas) aninhados dentro de cada categoria */
+.catItems{margin:10px 0 2px; padding-left:2px}
+.catItem{display:flex; align-items:center; gap:9px; padding:9px 0; border-top:1px dashed var(--lineSoft)}
+.ci-chk{flex:none; width:22px; height:22px; border-radius:7px; border:1.5px solid var(--line); background:var(--paper4);
+  display:grid; place-items:center; color:transparent}
+.ci-chk svg{width:13px; height:13px}
+.catItem.paga .ci-chk{background:var(--verdePuro); border-color:var(--verdePuro); color:#fff}
+.ci-dot{flex:none; width:22px; height:22px; border-radius:7px; display:grid; place-items:center; color:var(--inkFaint)}
+.ci-dot svg{width:11px;height:11px}
+.ci-body{flex:1; min-width:0}
+.ci-name{font-size:12.5px; font-weight:700}
+.ci-name .rtag{font-size:8px; font-family:'JetBrains Mono',monospace; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--accDeep); background:var(--accSoft); padding:2px 6px; border-radius:999px; margin-left:6px}
+.ci-meta{font-size:10.5px; color:var(--inkSoft); margin-top:2px}
+.ci-val{font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; flex:none}
+.ci-act{flex:none; width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--paper4);
+  display:grid; place-items:center; color:var(--inkSoft); transition:.15s}
+.ci-act svg{width:13px; height:13px}
+.ci-act:active{transform:scale(.92); background:var(--lineSoft)}
+.ci-act.del{color:var(--rose)}
+.catItem.paga .ci-name{color:var(--inkFaint)}
+.ci-add{width:100%; text-align:left; margin-top:8px; font-size:11.5px; color:var(--acc); font-weight:700; padding:4px 0}
+.catBlock{border-top:1px solid var(--lineSoft); padding:14px 0 6px}
+.catBlock:first-child{border-top:none}
+.catHead{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.catSum{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--inkSoft); margin-top:4px}
+.catSum .dup{color:var(--rose); font-weight:600}
+.payHead{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.payKpis{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+.payKpi{background:var(--paper4); border:1px solid var(--line); border-radius:var(--rSm); padding:11px 12px; text-align:center}
+.payKpi .k{font-family:'JetBrains Mono',monospace; font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--inkFaint); font-weight:600}
+.payKpi .v{font-size:16px; font-weight:800; margin-top:5px}
+.payKpi.pago .v{color:var(--verde)} .payKpi.futuro .v{color:var(--ocean)}
+.payItem{display:flex; align-items:center; gap:11px; padding:11px 0; border-top:1px solid var(--lineSoft)}
+.payChk{flex:none; width:26px; height:26px; border-radius:9px; border:1.5px solid var(--line); background:var(--paper4);
+  display:grid; place-items:center; color:transparent; transition:.2s}
+.payChk svg{width:15px; height:15px}
+.payItem.paga .payChk{background:var(--verdePuro); border-color:var(--verdePuro); color:#fff}
+.payItem.reserva .payChk{border-color:var(--acc)}
+.payItem.paga.reserva .payChk{background:var(--acc); border-color:var(--acc)}
+.payBody{flex:1; min-width:0}
+.payName{font-size:13.5px; font-weight:700}
+.payName .tagR{font-family:'JetBrains Mono',monospace; font-size:8.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--accDeep); background:var(--accSoft); padding:2px 7px; border-radius:999px; margin-left:7px; font-weight:700}
+.payMeta{font-size:11px; color:var(--inkSoft); margin-top:2px}
+.payMeta.venc{color:var(--rose)}
+.payVal{font-family:'JetBrains Mono',monospace; font-size:13.5px; font-weight:600; flex:none}
+.payItem.paga .payName{color:var(--inkFaint)}
+.flowRow{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--lineSoft)}
+.flowMes{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--inkSoft); width:70px; flex:none; text-transform:uppercase}
+.flowMes.pass{color:var(--inkFaint)}
+.flowBar{flex:1; height:16px; background:var(--lineSoft); border-radius:6px; overflow:hidden; display:flex}
+.flowBar i.pago{background:var(--verdePuro)} .flowBar i.fut{background:var(--oceanPuro)}
+.flowVal{font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; width:82px; text-align:right; flex:none}
+.flowVal.pass{color:var(--inkFaint)}
+.dropZone{border:2px dashed var(--line); border-radius:var(--r); padding:24px 16px; text-align:center; transition:.2s; cursor:pointer; background:var(--paper4)}
+.dropZone.drag{border-color:var(--acc); background:var(--accSoft)}
+.dropZone .dzIco{width:34px; height:34px; margin:0 auto 8px; color:var(--acc)}
+.dropZone .dzT{font-size:14px; font-weight:800}
+.dropZone .dzS{font-size:12px; color:var(--inkSoft); margin-top:4px}
+.ctr{border:1px solid var(--line); border-radius:15px; padding:14px; margin-top:11px; background:var(--paper2); box-shadow:var(--shadowSoft)}
+.ctr.seed{border-color:var(--accPuro)}
+.ctrTop{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+.ctrName{font-size:15px; font-weight:800}
+.ctrCat{font-size:11.5px; color:var(--inkSoft); margin-top:2px}
+.ctrVal{font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:600}
+.ctrPay{font-family:'JetBrains Mono',monospace; font-size:11px; margin-top:2px}
+.ctrPay.ok{color:var(--verde)} .ctrPay.pend{color:var(--inkSoft)}
+/* seletor de formato de pagamento — agora editável / removível */
+.planPick{margin-top:12px; padding:12px; background:var(--paper4); border:1px solid var(--line); border-radius:13px}
+.planPickHd{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.planPickT{font-size:12px; font-weight:800}
+.planPickH{font-size:11px; color:var(--inkSoft); margin-top:2px}
+.planOptsV{display:flex; flex-direction:column; gap:8px; margin-top:11px}
+.planOpt{display:flex; align-items:stretch; gap:8px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper2); overflow:hidden}
+.planOpt.sel{border-color:var(--acc); background:var(--accSoft)}
+.planOptPick{flex:1; min-width:0; padding:11px 12px; text-align:left}
+.planOptPick .poT{font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:7px}
+.planOptPick .poS{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--inkSoft); margin-top:4px}
+.poCheck{width:18px; height:18px; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; color:transparent; flex:none}
+.planOpt.sel .poCheck{background:var(--acc); border-color:var(--acc); color:#fff}
+.poCheck svg{width:11px; height:11px}
+.planOptActs{display:flex; flex-direction:column; border-left:1px solid var(--line)}
+.poAct{flex:1; width:38px; display:grid; place-items:center; color:var(--inkSoft); transition:.15s}
+.poAct svg{width:15px; height:15px}
+.poAct:active{background:var(--lineSoft)}
+.poAct.del{color:var(--rose); border-top:1px solid var(--line)}
+.mesesRow{display:flex; align-items:center; gap:10px; margin-top:11px; font-size:12px; color:var(--inkSoft)}
+.mesesRow input{width:64px; text-align:center; background:var(--paper2); border:1px solid var(--line); border-radius:10px; padding:6px 8px; font-family:'JetBrains Mono',monospace}
+.inclGrid{margin-top:11px; display:grid; grid-template-columns:1fr 1fr; gap:6px 14px}
+@media (max-width:520px){ .inclGrid{grid-template-columns:1fr} }
+.inclItem{font-size:11.5px; color:var(--inkSoft); display:flex; gap:6px; align-items:flex-start; line-height:1.4}
+.inclItem svg{width:12px; height:12px; color:var(--verde); flex:none; margin-top:2px}
+.inclItem.extra svg{color:var(--rose)}
+.parc{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--lineSoft); font-size:12.5px}
+.parc .pchk{flex:none; width:22px; height:22px; border-radius:7px; border:1.5px solid var(--line); background:var(--paper4); display:grid; place-items:center; color:transparent}
+.parc .pchk svg{width:13px; height:13px}
+.parc.paga .pchk{background:var(--verdePuro); border-color:var(--verdePuro); color:#fff}
+.parc.reserva .pchk{border-color:var(--acc)}
+.parc.paga.reserva .pchk{background:var(--acc); border-color:var(--acc)}
+.parc .pv{margin-left:auto; font-family:'JetBrains Mono',monospace; font-weight:600}
+.parc .rtag{font-size:8.5px; font-family:'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--accDeep); background:var(--accSoft); padding:2px 6px; border-radius:999px}
+.field{margin-top:13px}
+.field label{display:block; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--inkFaint); margin-bottom:6px; font-weight:600}
+.field input,.field select,.field textarea{width:100%; padding:11px 13px; border-radius:12px;
+  border:1px solid var(--line); background:var(--paper4)}
+.field textarea{min-height:92px; resize:vertical; line-height:1.55}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.sheet{position:fixed; inset:0; z-index:100; display:none}
+.sheet.on{display:block}
+.veil{position:absolute; inset:0; background:rgba(30,24,40,.46); backdrop-filter:blur(3px)}
+.panel{position:absolute; left:0; right:0; bottom:0; max-height:92vh; overflow-y:auto;
+  background:var(--paper); border-radius:26px 26px 0 0; padding:20px 16px calc(30px + env(safe-area-inset-bottom));
+  max-width:880px; margin:0 auto; animation:up .34s cubic-bezier(.22,1,.36,1)}
+@keyframes up{from{transform:translateY(36px); opacity:.3}to{transform:none; opacity:1}}
+.panelHead{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:6px}
+.x{width:34px; height:34px; border-radius:50%; background:var(--lineSoft); display:grid; place-items:center; font-size:17px; flex:none}
+.empty{text-align:center; padding:30px 16px; color:var(--inkSoft); font-size:13px}
+.empty .big{font-size:16px; font-weight:800; color:var(--ink); margin-bottom:6px}
+.load{display:inline-block; width:13px; height:13px; border:2px solid currentColor; border-right-color:transparent;
+  border-radius:50%; animation:spin .7s linear infinite; vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(60px); z-index:300;
+  background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:999px; font-size:13px; font-weight:600;
+  opacity:0; transition:all .3s cubic-bezier(.22,1,.36,1); pointer-events:none; max-width:88vw; text-align:center; box-shadow:var(--shadow)}
+.toast.on{opacity:1; transform:translateX(-50%)}
+.savedFlag{position:fixed; right:16px; bottom:20px; z-index:60; display:flex; align-items:center; gap:6px;
+  background:var(--paper2); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:11.5px;
+  color:var(--inkSoft); box-shadow:var(--shadowSoft); opacity:0; transition:opacity .3s; pointer-events:none; font-weight:600}
+.savedFlag.on{opacity:1}
+.savedFlag svg{width:14px; height:14px; color:var(--verde)}
+.view{display:none}.view.on{display:block; animation:fade .35s ease}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.aiBox{background:var(--accSoft); border-radius:13px; padding:15px; margin-top:13px; font-size:13.5px; line-height:1.65; white-space:pre-wrap; color:var(--ink)}
+.swatches{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+.sw{border-radius:13px; overflow:hidden; border:1px solid var(--line)}
+.sw i{display:block; height:54px}
+.sw span{display:block; padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--inkSoft); background:var(--paper2)}
+.sw span b{display:block; font-family:'Mulish'; font-size:11.5px; color:var(--ink); font-weight:700; margin-bottom:1px}
+.markBig{width:200px; height:200px; margin:8px auto 0}
+.typeRow{padding:12px 0; border-top:1px solid var(--lineSoft); display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+@media (max-width:430px){ .kpiBig{font-size:32px} .nomes{font-size:29px} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gateCard" id="gateCard"></div>
+</div>
+<div class="app" id="app">
+<div class="wrap">
+  <header class="top">
+    <div class="topActions">
+      <button class="iconBtn" id="temaBtn" title="Alternar tema" aria-label="Tema">☾</button>
+      <button class="iconBtn" id="lockBtn" title="Bloquear / sair" aria-label="Bloquear">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+    </div>
+    <div id="markHolder"></div>
+    <h1 class="nomes serif" id="nomes">Vanessa <em>&amp;</em> Thiago</h1>
+    <div class="eyebrow" id="countdown">carregando</div>
+    <div class="factRow">
+      <div class="fact" id="factData">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+        <span class="lbl">Data</span><span id="factDataTxt">—</span>
+      </div>
+      <div class="fact edit" id="factLocal" title="Toque para editar o local">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span class="lbl">Local</span><span id="factLocalTxt">—</span>
+      </div>
+    </div>
+  </header>
+</div>
+<nav class="tabs">
+  <div class="tabsInner" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-view="cockpit"><span class="tdot"></span>Cockpit</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="jornada"><span class="tdot"></span>Jornada</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="orcamento"><span class="tdot"></span>Orçamento</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="contratos"><span class="tdot"></span>Contratos</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="identidade"><span class="tdot"></span>Identidade</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="ajustes"><span class="tdot"></span>Ajustes</button>
+  </div>
+</nav>
+<main class="wrap">
+  <section class="view on" id="v-cockpit">
+    <div class="kpis">
+      <div class="kpi j">
+        <div class="kpiHead"><span class="b" style="background:var(--lavPuro)"></span>Avanços da jornada</div>
+        <div class="kpiBig" id="kJornada">0%</div>
+        <div class="kpiSub" id="kJornadaSub">—</div>
+        <div class="seg" id="segJornada"></div>
+      </div>
+      <div class="kpi o">
+        <div class="kpiHead"><span class="b" style="background:var(--verdePuro)"></span>Budget comprometido</div>
+        <div class="kpiBig" id="kOrc">0%</div>
+        <div class="kpiSub" id="kOrcSub">—</div>
+        <div class="seg" id="segOrc"></div>
+      </div>
+    </div>
+    <div class="statRow">
+      <div class="mini"><div class="k">Teto</div><div class="v mono" id="sTeto">—</div><div class="s" id="sTetoSub">defina em Ajustes</div></div>
+      <div class="mini"><div class="k">Contratado</div><div class="v mono" id="sContratado">—</div><div class="s" id="sContratadoSub">—</div></div>
+      <div class="mini"><div class="k">Já pago</div><div class="v mono" id="sPago">—</div><div class="s" id="sPagoSub">—</div></div>
+    </div>
+    <div class="card accent">
+      <div class="cardTitle">Foco agora <span class="pill" id="focoCount"></span></div>
+      <div class="hint">O que já venceu ou vence nos próximos 60 dias, por ordem de prioridade.</div>
+      <div id="foco" style="margin-top:6px"></div>
+      <div class="btnRow"><button class="btn ghost" data-goto="jornada">Ver a jornada inteira</button></div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Conselho do dia</div>
+      <div class="hint">Uma leitura do momento de vocês com base em tudo que está registrado aqui dentro.</div>
+      <div class="btnRow"><button class="btn soft" id="btnConselho">Pedir uma leitura</button></div>
+      <div id="conselho"></div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Onde o dinheiro está</div>
+      <div class="hint">Azul é o valor contratado. Verde é o que já saiu da conta.</div>
+      <div id="miniOrc" style="margin-top:8px"></div>
+      <div class="btnRow"><button class="btn ghost" data-goto="orcamento">Abrir o orçamento</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-jornada">
+    <div class="filters" id="filtros">
+      <button class="fchip" aria-pressed="true" data-f="tudo">Tudo <span class="n" id="n-tudo"></span></button>
+      <button class="fchip" aria-pressed="false" data-f="abertas">Em aberto <span class="n" id="n-abertas"></span></button>
+      <button class="fchip" aria-pressed="false" data-f="andamento">Em andamento <span class="n" id="n-andamento"></span></button>
+      <button class="fchip" aria-pressed="false" data-f="atrasadas">Atrasadas <span class="n" id="n-atrasadas"></span></button>
+      <button class="fchip" aria-pressed="false" data-f="agora">Próximos 60 dias <span class="n" id="n-agora"></span></button>
+      <button class="fchip" aria-pressed="false" data-f="alta">Prioridade máxima <span class="n" id="n-alta"></span></button>
+      <button class="fchip" aria-pressed="false" data-f="feitas">Concluídas <span class="n" id="n-feitas"></span></button>
+    </div>
+    <div id="frentes"></div>
+    <div class="btnRow" style="margin-bottom:24px"><button class="btn ghost wide" id="btnNovaTarefa">＋ Adicionar uma tarefa nossa</button></div>
+  </section>
+  <section class="view" id="v-orcamento">
+    <div class="card accent">
+      <div class="cardTitle">Teto de investimento</div>
+      <div class="field"><label>Quanto vocês pretendem investir no total</label><input type="text" inputmode="numeric" id="inpTeto" placeholder="230.000"></div>
+      <div class="btnRow">
+        <button class="btn acc" id="btnSalvarTeto">Salvar e distribuir</button>
+        <button class="btn ghost" id="btnRedistribuir">Redistribuir pelo padrão de mercado</button>
+      </div>
+      <div class="hint">A distribuição inicial já considera o pacote da <b>Serra dos Cristais</b> (espaço, buffet, decoração, som e cerimonial) e reserva espaço para o que fica por fora: foto, vídeo, traje e imprevistos. Ajuste cada linha à vontade.</div>
+    </div>
+    <div class="card">
+      <div class="payHead">
+        <div class="cardTitle" style="margin:0">Gastos atuais e futuros</div>
+        <span class="pill mono" id="payResumo"></span>
+      </div>
+      <div class="hint">Consolidado de todas as parcelas dos contratos, no formato de pagamento que vocês escolherem. Marque cada parcela quando o pagamento sair.</div>
+      <div class="payKpis">
+        <div class="payKpi pago"><div class="k">Já pago</div><div class="v mono" id="payPago">—</div></div>
+        <div class="payKpi futuro"><div class="k">A pagar</div><div class="v mono" id="payFalta">—</div></div>
+        <div class="payKpi"><div class="k">Próx. venc.</div><div class="v mono" id="payProx">—</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Fluxo mês a mês</div>
+      <div class="hint">Quanto sai por mês até o casamento. Verde já foi pago, azul é futuro — para vocês se planejarem sem sustos.</div>
+      <div id="fluxoMensal" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Por categoria <span class="pill mono" id="somaCats"></span></div>
+      <div class="hint">Cada categoria mostra o <b>previsto</b> e, abaixo, os <b>gastos reais</b> que caem nela. Quando um item se repete (ex.: som da Serra + orquestra), você vê os dois juntos e pode excluir o que estiver duplicado. Toque em ✎ para editar qualquer campo.</div>
+      <div id="cats"></div>
+    </div>
+    <div style="height:24px"></div>
+  </section>
+  <section class="view" id="v-contratos">
+    <div class="card accent">
+      <div class="cardTitle">Registrar um contrato</div>
+      <div class="dropZone" id="dropZone">
+        <svg class="dzIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <div class="dzT">Arraste o PDF ou toque para enviar</div>
+        <div class="dzS">Leio o pacote, os itens, o valor total, os extras e as formas de pagamento. PDF, foto ou proposta colada.</div>
+      </div>
+      <div class="btnRow">
+        <button class="btn ghost" id="btnColar">Colar texto</button>
+        <button class="btn ghost" id="btnManual">Lançar na mão</button>
+      </div>
+      <input type="file" id="fileInput" accept="application/pdf,image/*" style="display:none">
+      <div id="statusLeitura"></div>
+    </div>
+    <div id="listaContratos"></div>
+    <div style="height:24px"></div>
+  </section>
+  <section class="view" id="v-identidade">
+    <div class="card accent">
+      <div class="cardTitle">O monograma</div>
+      <div class="hint">Coroa, o par V &amp; T em serifa e a coroa de louros: uma marca que assina convite, papelaria, selo de cera e placa de boas-vindas. Traçada em lavanda, a cor que conduz toda a paleta.</div>
+      <div id="markBigHolder"></div>
+      <div class="btnRow"><button class="btn ghost" id="btnCopiarSvg">Copiar o arquivo do monograma (SVG)</button></div>
+      <div class="hint">O SVG abre no Illustrator, no Figma e no Canva, em qualquer tamanho, sem perder nitidez.</div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">A paleta</div>
+      <div class="hint">Lavanda conduz. Verde campo dá o chão. Rosa e oceano entram como respiro. Champagne é o papel de fundo.</div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#B8A9DB"></i><span><b>Lavanda</b>#B8A9DB</span></div>
+        <div class="sw"><i style="background:#F0C4D0"></i><span><b>Rosa bebê</b>#F0C4D0</span></div>
+        <div class="sw"><i style="background:#A4CAD8"></i><span><b>Oceano</b>#A4CAD8</span></div>
+        <div class="sw"><i style="background:#93A889"></i><span><b>Verde campo</b>#93A889</span></div>
+        <div class="sw"><i style="background:#2E2A33"></i><span><b>Tinta</b>#2E2A33</span></div>
+        <div class="sw"><i style="background:#F7F3EC;border-bottom:1px solid #E7DFD2"></i><span><b>Champagne</b>#F7F3EC</span></div>
+      </div>
+      <div class="hint" style="margin-top:14px"><b>Proporção:</b> 60% champagne, 18% verde campo, 12% lavanda, 10% dividido entre rosa e oceano. Tinta só em texto.</div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">A tipografia</div>
+      <div class="typeRow"><div><div class="serif" style="font-size:24px">Cormorant Garamond</div><div class="hint" style="margin-top:0">Só o par do monograma e assinaturas</div></div><div class="mono" style="font-size:10px;color:var(--inkFaint)">DISPLAY</div></div>
+      <div class="typeRow"><div><div style="font-size:20px;font-weight:800">Mulish</div><div class="hint" style="margin-top:0">Reta e legível — títulos, textos e o convite</div></div><div class="mono" style="font-size:10px;color:var(--inkFaint)">TEXTO</div></div>
+      <div class="typeRow"><div><div class="mono" style="font-size:17px">JetBrains Mono</div><div class="hint" style="margin-top:0">Datas, horários e valores</div></div><div class="mono" style="font-size:10px;color:var(--inkFaint)">APOIO</div></div>
+    </div>
+    <div style="height:24px"></div>
+  </section>
+  <section class="view" id="v-ajustes">
+    <div class="card accent">
+      <div class="cardTitle">O casamento</div>
+      <div class="field"><label>Data</label><input type="date" id="inpData"></div>
+      <div class="field"><label>Local (endereço ou nome do espaço)</label><input type="text" id="inpLocal" placeholder="Espaço · cidade, estado"></div>
+      <div class="two">
+        <div class="field"><label>Noiva</label><input type="text" id="inpN1"></div>
+        <div class="field"><label>Noivo</label><input type="text" id="inpN2"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label>Convidados</label><input type="text" inputmode="numeric" id="inpConvidados" placeholder="120"></div>
+        <div class="field"><label>Assessoria</label><input type="text" id="inpAssessoria" placeholder="nome da assessoria"></div>
+      </div>
+      <div class="btnRow"><button class="btn acc" id="btnSalvarConfig">Salvar</button></div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Conta &amp; acesso</div>
+      <div class="hint" id="contaInfo">—</div>
+      <div class="btnRow">
+        <button class="btn ghost" id="btnTrocarPin">Trocar o PIN</button>
+        <button class="btn ghost" id="btnSair">Bloquear agora</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Cópia de segurança</div>
+      <div class="hint">Tudo é salvo automaticamente neste dispositivo, a cada alteração. Ainda assim, vale guardar uma cópia de tempos em tempos.</div>
+      <div class="btnRow">
+        <button class="btn ghost" id="btnExportar">Copiar meus dados</button>
+        <button class="btn ghost" id="btnImportar">Restaurar de uma cópia</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardTitle">Recomeçar</div>
+      <div class="hint">Apaga marcações, comentários, contratos e valores desta conta.</div>
+      <div class="btnRow"><button class="btn ghost" id="btnZerar" style="color:var(--rose); border-color:var(--rose)">Apagar tudo</button></div>
+    </div>
+    <div style="height:24px"></div>
+  </section>
+</main>
+<div class="savedFlag" id="savedFlag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m20 6-11 11-5-5"/></svg> salvo</div>
+<div class="sheet" id="sheet"><div class="veil" data-close></div><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+function monogramaSVG(cls){
+  const id = 'mg'+Math.random().toString(36).slice(2,7);
+  return `<svg class="${cls}" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monograma V e T">
+  <defs>
+    <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--accPuro)"/><stop offset=".5" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--accDeep)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="104" r="62" stroke-width="1.4" opacity=".9"/>
+    <circle cx="100" cy="104" r="57" stroke-width=".8" opacity=".55"/>
+    <g stroke-width="2.2">
+      <path d="M78 40 L84 28 L92 38 L100 24 L108 38 L116 28 L122 40 Z"/>
+      <path d="M78 40 H122" stroke-width="2.4"/>
+    </g>
+    <circle cx="84" cy="27" r="1.9" fill="url(#${id})" stroke="none"/>
+    <circle cx="100" cy="22" r="2.2" fill="url(#${id})" stroke="none"/>
+    <circle cx="116" cy="27" r="1.9" fill="url(#${id})" stroke="none"/>
+    <g stroke-width="1.3" opacity=".92">
+      <path d="M62 150 C 50 132, 48 112, 56 96"/>
+      <path d="M60 132 C 52 130, 47 124, 46 118"/><path d="M58 122 C 50 121, 46 116, 45 110"/>
+      <path d="M57 112 C 50 111, 47 106, 46 101"/><path d="M60 142 C 52 141, 48 136, 47 131"/>
+      <path d="M64 150 C 62 143, 63 137, 67 133"/>
+    </g>
+    <g stroke-width="1.3" opacity=".92">
+      <path d="M138 150 C 150 132, 152 112, 144 96"/>
+      <path d="M140 132 C 148 130, 153 124, 154 118"/><path d="M142 122 C 150 121, 154 116, 155 110"/>
+      <path d="M143 112 C 150 111, 153 106, 154 101"/><path d="M140 142 C 148 141, 152 136, 153 131"/>
+      <path d="M136 150 C 138 143, 137 137, 133 133"/>
+    </g>
+    <path d="M92 160 q8 8 16 0" stroke-width="1.2" opacity=".7"/>
+    <circle cx="100" cy="164" r="1.6" fill="url(#${id})" stroke="none"/>
+  </g>
+  <g fill="url(#${id})" stroke="none">
+    <text x="82" y="126" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="76" font-weight="600" font-style="italic">V</text>
+    <text x="120" y="126" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="76" font-weight="600" font-style="italic">T</text>
+  </g>
+</svg>`;
+}
+const SVG_EXPORT = () => monogramaSVG('exp').replace('class="exp"','width="600" height="600"')
+  .replace(/var\(--accPuro\)/g,'#B8A9DB').replace(/var\(--accDeep\)/g,'#5F4E93').replace(/var\(--acc\)/g,'#7E6BB8');
+const IC = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m20 6-11 11-5-5"/></svg>',
+  circle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>',
+  dot:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="4"/></svg>',
+  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
+};
+const store = {
+  async get(k){ try{ if(window.storage && window.storage.get){ const r=await window.storage.get(k); return (r&&r.value!=null)?r.value:null; } }catch(e){}
+    try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  async set(k,v){ try{ if(window.storage && window.storage.set){ await window.storage.set(k,v); return; } }catch(e){}
+    try{ localStorage.setItem(k,v); }catch(e){} },
+  async del(k){ try{ if(window.storage && window.storage.delete){ await window.storage.delete(k); return; } }catch(e){}
+    try{ localStorage.removeItem(k); }catch(e){} }
+};
+const AUTH_KEY = 'casamento:auth:v4';
+let AUTH = null, CHAVE = '';
+function hashPin(p){ let h=5381; const s='vt:'+p; for(let i=0;i<s.length;i++){ h=((h<<5)+h)+s.charCodeAt(i); h|=0; } return String(h>>>0); }
+const gate=document.getElementById('gate'), gateCard=document.getElementById('gateCard'), appEl=document.getElementById('app');
+let pinBuffer='', pinMode='login', pinTmp='';
+function pinDotsHTML(){ return '<div class="pinRow">'+[0,1,2,3].map(i=>`<div class="pinDot ${i<pinBuffer.length?'on':''}"></div>`).join('')+'</div>'; }
+function keypadHTML(){
+  const keys=['1','2','3','4','5','6','7','8','9','apagar','0','ok'];
+  return '<div class="keys">'+keys.map(k=>{
+    if(k==='apagar') return `<button class="key fn" data-k="del">apagar</button>`;
+    if(k==='ok') return `<button class="key fn" data-k="ok">OK</button>`;
+    return `<button class="key" data-k="${k}">${k}</button>`;
+  }).join('')+'</div>';
+}
+function shrinkMark(){ setTimeout(()=>{ const el=document.querySelector('#markMini .mark'); if(el){el.style.width='96px';el.style.height='96px';el.style.margin='0 auto';} },10); }
+function renderGateSetup(){
+  pinMode='setup1'; pinBuffer=''; pinTmp='';
+  gateCard.innerHTML = `
+    <div id="markMini">${monogramaSVG('mark')}</div>
+    <div class="serif" style="font-size:30px">Vanessa <em>&amp;</em> Thiago</div>
+    <div class="gateSub">Bem-vindos ao cockpit do casamento de vocês. Criem um PIN de 4 dígitos para guardar tudo com segurança neste dispositivo.</div>
+    <div class="gateField"><label>Como querem ser chamados</label><input id="setupNome" value="Vanessa & Thiago" autocomplete="off"></div>
+    <div style="margin-top:18px;font-size:12px;font-weight:700;color:var(--inkSoft)" id="setupStep">Escolham um PIN de 4 dígitos</div>
+    ${pinDotsHTML()}
+    <div class="gateErr" id="gateErr"></div>
+    ${keypadHTML()}`;
+  shrinkMark();
+}
+function renderGateLogin(){
+  pinMode='login'; pinBuffer='';
+  gateCard.innerHTML = `
+    <div id="markMini">${monogramaSVG('mark')}</div>
+    <div class="serif" style="font-size:30px">${esc(AUTH.nome||'Vanessa & Thiago')}</div>
+    <div class="gateSub">Digite o PIN para abrir o cockpit.</div>
+    ${pinDotsHTML()}
+    <div class="gateErr" id="gateErr"></div>
+    ${keypadHTML()}
+    <div class="gateSwitch" id="gateForgot">Esqueci meu PIN</div>`;
+  shrinkMark();
+}
+function refreshDots(){ const r=gateCard.querySelector('.pinRow'); if(r) r.outerHTML=pinDotsHTML(); }
+async function pinComplete(){
+  if(pinMode==='login'){
+    if(hashPin(pinBuffer)===AUTH.pinHash){ pinBuffer=''; await abrirApp(); }
+    else { document.getElementById('gateErr').textContent='PIN incorreto. Tente de novo.'; pinBuffer=''; refreshDots(); }
+  } else if(pinMode==='setup1'){
+    pinTmp=pinBuffer; pinBuffer=''; pinMode='setup2';
+    document.getElementById('setupStep').textContent='Confirme o PIN'; document.getElementById('gateErr').textContent=''; refreshDots();
+  } else if(pinMode==='setup2'){
+    if(pinBuffer===pinTmp){
+      const nome=(document.getElementById('setupNome')||{}).value || 'Vanessa & Thiago';
+      AUTH={nome:nome.trim()||'Vanessa & Thiago', pinHash:hashPin(pinBuffer), criado:new Date().toISOString()};
+      await store.set(AUTH_KEY, JSON.stringify(AUTH)); pinBuffer=''; await abrirApp(true);
+    } else {
+      document.getElementById('gateErr').textContent='Os PINs não bateram. Vamos de novo.'; pinBuffer=''; pinMode='setup1';
+      document.getElementById('setupStep').textContent='Escolham um PIN de 4 dígitos'; pinTmp=''; refreshDots();
+    }
+  }
+}
+gate.addEventListener('click', async e=>{
+  if(e.target.id==='gateForgot'){ if(confirm('Redefinir o PIN apaga o acesso atual, mas mantém seus dados salvos. Continuar?')) renderGateSetup(); return; }
+  const k=e.target.closest('[data-k]'); if(!k) return;
+  const v=k.dataset.k;
+  if(v==='del'){ pinBuffer=pinBuffer.slice(0,-1); refreshDots(); return; }
+  if(v==='ok'){ if(pinBuffer.length===4) pinComplete(); return; }
+  if(pinBuffer.length<4){ pinBuffer+=v; refreshDots(); if(pinBuffer.length===4) setTimeout(pinComplete,140); }
+});
+const FRENTES = [
+  ['fund','FD','Fundações','Data, teto, convidados e quem cuida do quê','lav'],
+  ['loc','CN','Cenário','A fazenda e toda a estrutura que o campo exige','ocean'],
+  ['cer','CR','Cerimônia','Celebrante, roteiro, padrinhos e alianças','rose'],
+  ['buf','MB','Mesa e bar','Buffet, bebidas, bolo e docinhos','verde'],
+  ['dec','AT','Atmosfera','Paleta, flores, luz, mobiliário e papelaria','rose'],
+  ['mus','SF','Som e festa','Acústico, MPB, jazz, DJ e a playlist','lav'],
+  ['fot','RG','Registro','Foto, vídeo, ensaio e álbum','ocean'],
+  ['tra','TB','Traje e beleza','Vestido, provas, traje dele e o cuidado com você','rose'],
+  ['con','CV','Convidados','Lista, convites, site, RSVP e presentes','lav'],
+  ['doc','PC','Papéis','Cartório, habilitação e regime de bens','ocean'],
+  ['bas','BS','Bastidores','O roteiro do dia e tudo que ninguém vê','verde'],
+  ['pos','DS','Depois do sim','Lua de mel, devoluções e agradecimentos','verde']
+];
+/* id, frente, título, meses antes, prioridade (3 essencial / 2 importante / 1 se der), nota */
+const TAREFAS = [
+['fu1','fund','Confirmar a data e travar a reserva do espaço',13,3,'Nada avança de verdade antes disso.'],
+['fu2','fund','Fechar o teto de investimento e a reserva para imprevistos',13,3,'Guarde de 5% a 10% do total para o que ninguém prevê.'],
+['fu4','fund','Definir o estilo e o clima do casamento',13,3,'Rústico-romântico de fazenda pede coerência entre menu, flores e traje.'],
+['fu5','fund','Montar a lista inicial de convidados',13,3,''],
+['fu6','fund','Fechar o número-alvo de convidados',12.5,3,'É a variável que mais mexe no orçamento inteiro.'],
+['fu7','fund','Definir a regra de acompanhantes e de crianças',12,2,'Decidir cedo evita constrangimento na hora do convite.'],
+['fu8','fund','Contratar assessoria ou cerimonial',12,3,'Em fazenda, alguém com experiência em área externa faz diferença real.'],
+['fu9','fund','Criar uma pasta única para contratos, propostas e comprovantes',13,2,''],
+['fu10','fund','Abrir uma reserva financeira separada só do casamento',12,2,''],
+['fu11','fund','Montar o calendário de pagamentos de todos os fornecedores',9,3,'Junte os vencimentos e veja se algum mês fica pesado demais.'],
+['fu12','fund','Revisar o orçamento uma vez por mês',6,2,'Desvio pequeno percebido cedo ainda tem conserto.'],
+['lo1','loc','Visitar ao menos três fazendas candidatas',13,3,'Vá no mesmo horário da cerimônia para ver a luz de verdade.'],
+['lo2','loc','Conferir a capacidade real para os convidados com pista e mesas',13,3,''],
+['lo3','loc','Assinar o contrato do espaço com horários e horas extras definidos',12.5,3,'Hora extra é uma das cobranças que mais aparece depois.'],
+['lo4','loc','Exigir plano de chuva documentado e quem aciona',12.5,3,'Outubro no interior paulista já pega pancadas de fim de tarde.'],
+['lo5','loc','Verificar a energia disponível e a necessidade de gerador',11,3,'Cozinha industrial, som e luz cênica juntos derrubam rede rural.'],
+['lo9','loc','Checar acesso, estrada, sinal de celular e estacionamento',11,3,'Sem sinal, o pagamento de fornecedores no dia precisa ser em dinheiro.'],
+['lo10','loc','Mapear pousadas e hotéis próximos para os convidados',10,3,'Fazenda com hospedagem limitada exige alternativa listada no convite.'],
+['lo7','loc','Avaliar tenda ou cobertura para cerimônia e jantar',10,2,''],
+['lo8','loc','Conferir banheiros e necessidade de estrutura extra',9,2,'Some os convidados e veja se o espaço comporta o pico do jantar.'],
+['lo11','loc','Negociar tarifa de grupo e prazo de reserva com as pousadas',9,2,''],
+['lo12','loc','Reservar a suíte dos noivos para a noite do casamento',9,2,''],
+['lo6','loc','Contratar gerador dimensionado com margem de segurança',7,3,''],
+['lo15','loc','Confirmar horário limite de som e alvará municipal, se exigido',7,2,''],
+['lo14','loc','Combinar o dia extra de montagem com o espaço',6,2,'Produção no campo leva mais tempo do que em salão.'],
+['lo16','loc','Contratar seguro do evento',6,2,''],
+['lo20','loc','Checar acessibilidade para idosos e mobilidade reduzida',6,2,'Grama, cascalho e desnível pedem um caminho alternativo.'],
+['lo13','loc','Organizar transporte dos convidados em vans, ida e volta',5,3,'Permite que todo mundo beba tranquilo e evita perdidos na estrada.'],
+['lo17','loc','Definir sinalização e placas no caminho e dentro do espaço',3,2,''],
+['lo18','loc','Prever aquecedores, mantas e repelente para o fim da noite',3,2,'A temperatura despenca depois do pôr do sol e o campo tem mosquito.'],
+['lo19','loc','Combinar limpeza e descarte de resíduos pós-evento',2.5,1,'Raramente vem no contrato básico de locação.'],
+['lo21','loc','Fazer uma visita técnica no espaço com todos os fornecedores',2.5,3,''],
+['ce1','cer','Definir o formato: religioso com efeito civil, civil ou simbólico',12,3,'Essa escolha muda toda a rota do cartório.'],
+['ce3','cer','Convidar padrinhos e madrinhas formalmente',11,2,''],
+['ce2','cer','Escolher e contratar o celebrante',10,3,''],
+['ce4','cer','Definir a posição do altar em relação ao pôr do sol',8,2,'A luz das 17h em fazenda é o presente que o espaço te dá de graça.'],
+['ce7','cer','Definir o traje dos padrinhos e madrinhas',7,2,''],
+['ce5','cer','Contratar som exclusivo da cerimônia com microfone e caixa',7,3,'Ao ar livre, o vento come a voz. Não conte com o som da festa.'],
+['ce6','cer','Encomendar as alianças',6,3,'A produção leva semanas e ainda tem o ajuste de tamanho.'],
+['ce8','cer','Fechar o roteiro da cerimônia e a ordem de entrada',5,3,''],
+['ce9','cer','Definir leituras, rituais e homenagens',4,2,''],
+['ce10','cer','Escrever os votos',2,3,''],
+['ce11','cer','Fazer o ensaio da cerimônia com os padrinhos',1,2,''],
+['ce12','cer','Definir quem guarda as alianças no dia',0.75,3,''],
+['bu1','buf','Visitar e degustar ao menos três buffets',11,3,'Peça para provar o cardápio real, não só o portfólio.'],
+['bu2','buf','Definir o formato do serviço: empratado, ilhas ou americano',11,2,''],
+['bu3','buf','Contratar o buffet com cardápio e taxa de serviço explícitos',10,3,'A taxa costuma somar de 10% a 15% sobre o valor. Peça no contrato.'],
+['bu5','buf','Contratar o bar e definir a carta de bebidas',9,3,''],
+['bu6','buf','Verificar taxa de rolha se for levar bebida própria',9,2,''],
+['bu7','buf','Escolher o bolo: sabor, tamanho e visual',8,2,''],
+['bu8','buf','Contratar docinhos e bem-casados',8,2,''],
+['bu4','buf','Garantir no contrato a refeição da equipe de fornecedores',6,2,'Fotógrafo, banda e decoração comem. Alguém paga por isso.'],
+['bu9','buf','Definir louça, taças e enxoval de mesa',6,2,'Confirme se vem do buffet ou se precisa alugar à parte.'],
+['bu10','buf','Fechar o cardápio do coquetel e do jantar',5,3,''],
+['bu11','buf','Avaliar comida da madrugada, food truck ou carrinho',5,1,''],
+['bu12','buf','Fazer a degustação final com ajustes',3,3,''],
+['bu13','buf','Mapear restrições alimentares dos convidados',2,2,'Coloque o campo no formulário de confirmação.'],
+['bu14','buf','Combinar água, café e apoio para a equipe do dia',1.5,1,''],
+['bu15','buf','Confirmar o número final de convidados com o buffet',1,3,''],
+['de1','dec','Montar o painel de referências visuais',12,2,'Serve de bússola para decoração, papelaria e traje.'],
+['de2','dec','Fechar a paleta e a identidade visual do casamento',11,3,'Uma paleta fechada cedo economiza retrabalho em tudo depois.'],
+['de3','dec','Contratar decoração e projeto floral',10,3,''],
+['de4','dec','Escolher flores da estação de outubro',10,2,'Flor da época custa menos e chega mais bonita.'],
+['de5','dec','Definir iluminação cênica e da pista',6,3,'No campo, a luz é metade da decoração depois das 18h.'],
+['de6','dec','Definir mobiliário, lounges e a mesa dos noivos',6,2,'Veja o que a fazenda já tem antes de alugar de fora.'],
+['de7','dec','Aprovar o projeto de decoração da cerimônia e do jantar',5,3,''],
+['de8','dec','Definir buquê da noiva e lapela do noivo',4,2,''],
+['de9','dec','Definir as lembrancinhas',4,1,''],
+['de10','dec','Aprovar a arte final de placas, menu e seating',3,2,''],
+['de11','dec','Definir o buquê de lançamento',2,1,''],
+['de12','dec','Combinar o destino das flores no dia seguinte',0.75,1,'Doar para um hospital ou igreja da região é um belo fecho.'],
+['mu1','mus','Contratar música ao vivo para a cerimônia',10,3,'Formato acústico combina com o cenário e dispensa estrutura pesada.'],
+['mu2','mus','Contratar a banda de MPB e jazz para a recepção',10,3,''],
+['mu3','mus','Contratar DJ para a virada da pista',9,2,''],
+['mu4','mus','Conferir potência de som necessária para área externa',6,2,''],
+['mu5','mus','Definir atrações extras da festa',5,1,''],
+['mu6','mus','Escolher a música de entrada e a de saída dos noivos',4,3,''],
+['mu7','mus','Montar a playlist da recepção e do jantar',4,2,''],
+['mu8','mus','Definir a primeira dança',3,2,''],
+['mu9','mus','Montar a lista de músicas proibidas',3,2,'Poupa você de ouvir aquela música justo na hora do brinde.'],
+['mu10','mus','Alinhar o horário da troca entre banda e DJ',1.5,2,''],
+['fo1','fot','Selecionar e contratar o fotógrafo',12.5,3,'Os bons fecham a agenda com mais de um ano de antecedência.'],
+['fo2','fot','Contratar o videomaker',12.5,3,'Mesmo estúdio de foto e vídeo costuma sair de 15% a 25% mais barato.'],
+['fo3','fot','Definir álbum, entregáveis e prazos dentro do contrato',12,2,''],
+['fo4','fot','Avaliar drone e conferir autorização do espaço',8,1,''],
+['fo5','fot','Agendar o ensaio pré-casamento',5,2,''],
+['fo7','fot','Contratar cabine de fotos ou polaroid',4,1,''],
+['fo6','fot','Definir horário de making of e de first look',3,2,''],
+['fo8','fot','Combinar a pasta compartilhada para as fotos dos convidados',2,1,''],
+['fo9','fot','Montar a lista de fotos obrigatórias e de família',1,3,'Sem lista, sempre falta a foto com alguém importante.'],
+['tr1','tra','Pesquisar ateliês e definir o estilo do vestido',12,3,'Tecido leve e fluido se comporta melhor no calor e na grama.'],
+['tr2','tra','Escolher o vestido e assinar contrato com cronograma de provas',10,3,'Produção sob medida leva meses. É o item que mais atrasa.'],
+['tr3','tra','Consultar dermatologista e iniciar os cuidados de pele',10,2,'Tratamento contínuo entrega mais do que solução de última hora.'],
+['tr4','tra','Definir o traje do noivo e agendar as provas',9,3,''],
+['tr5','tra','Contratar cabelo e maquiagem',7,3,''],
+['tr6','tra','Fazer a primeira prova do vestido',7,3,''],
+['tr7','tra','Iniciar tratamento dentário e clareamento',6,2,'O clareamento leva perto de seis semanas. Não deixe para o fim.'],
+['tr8','tra','Definir o traje dos pais e do cortejo',6,1,''],
+['tr9','tra','Escolher o sapato e começar a amaciá-lo',4,2,'Salto fino e grama não se entendem. Pense em salto bloco ou anabela.'],
+['tr10','tra','Definir véu, joias e acessórios',4,2,''],
+['tr11','tra','Fazer o teste de cabelo e maquiagem',4,3,'Leve o véu e um acessório do dia para o teste.'],
+['tr12','tra','Fazer a segunda prova com ajustes',4,3,''],
+['tr13','tra','Separar um segundo par de sapatos para a festa',3,2,''],
+['tr14','tra','Definir cronograma capilar e o último corte',3,2,''],
+['tr15','tra','Definir se haverá dia da noiva e quem participa',3,1,''],
+['tr16','tra','Agendar drenagens e massagens da reta final',2,1,''],
+['tr17','tra','Fazer a prova final com sapato, véu e acessórios',1,3,''],
+['tr18','tra','Fazer unhas e depilação',0.2,2,''],
+['co1','con','Fechar a lista com endereços e telefones',10,3,''],
+['co2','con','Criar o site do casamento com acesso, hospedagem e horários',9,2,'Em casamento de campo, o site vira o manual do convidado.'],
+['co3','con','Enviar o save the date',9,3,'Quem vem de outra cidade precisa de tempo para se organizar.'],
+['co4','con','Definir e informar a política de crianças',8,2,''],
+['co5','con','Escolher e encomendar os convites',7,3,''],
+['co6','con','Revisar a prova impressa dos convites',6,3,''],
+['co7','con','Montar a lista de presentes',6,2,''],
+['co8','con','Enviar os convites',5,3,''],
+['co9','con','Definir a data limite de confirmação',5,3,''],
+['co10','con','Preparar as informações de logística para quem vem de fora',5,2,''],
+['co11','con','Acompanhar as confirmações toda semana',3,2,''],
+['co12','con','Cobrar quem ainda não confirmou',2,2,''],
+['co13','con','Montar o mapa de mesas',1.5,3,''],
+['do1','doc','Definir o regime de bens',6,3,'Sem escolha diferente, vale a comunhão parcial.'],
+['do2','doc','Fazer o pacto antenupcial, se o regime for outro',5,3,'Escritura pública em cartório de notas, antes da habilitação.'],
+['do3','doc','Levantar a lista exata de documentos do cartório da região',4,3,'Cada cartório tem sua exigência. Ligue antes de ir.'],
+['do4','doc','Tirar certidões atualizadas',3,3,'Só valem certidões emitidas há no máximo 90 dias.'],
+['do5','doc','Dar entrada na habilitação com duas testemunhas',3,3,'A habilitação vale 90 dias. Entrar cedo demais também atrapalha.'],
+['do6','doc','Acompanhar a publicação do edital de proclamas',2.5,2,'São 15 dias de prazo para eventual oposição.'],
+['do7','doc','Confirmar a documentação do celebrante junto ao cartório',2,3,'No religioso com efeito civil, o celebrante precisa de firma arquivada.'],
+['do8','doc','Retirar a certidão de habilitação e entregar ao celebrante',1.5,3,''],
+['do9','doc','Reconhecer firma do celebrante e registrar o termo',-1,3,'São 90 dias após a cerimônia. Perdeu o prazo, refaz tudo.'],
+['do10','doc','Retirar a certidão de casamento',-1.5,3,''],
+['do11','doc','Providenciar a mudança de sobrenome, se houver',-2,2,''],
+['do12','doc','Atualizar documentos, bancos e cadastros',-2.5,1,''],
+['ba1','bas','Montar o cronograma do dia, minuto a minuto',2,3,'Da chegada do primeiro fornecedor até a última música.'],
+['ba2','bas','Definir quem coordena o quê no dia',1.5,3,''],
+['ba3','bas','Preparar os envelopes de pagamento e as gorjetas',1,3,'Separe por fornecedor, com nome escrito, e entregue a uma pessoa só.'],
+['ba4','bas','Montar o kit de emergência',1,2,'Alfinete, fita dupla face, analgésico, linha e agulha, curativo.'],
+['ba5','bas','Enviar o cronograma para fornecedores e padrinhos',0.5,3,''],
+['ba6','bas','Confirmar horário e endereço com cada fornecedor, um a um',0.5,3,''],
+['ba7','bas','Combinar quem leva e quem traz o vestido',0.5,2,''],
+['ba8','bas','Separar alianças, documentos e certidão de habilitação',0.4,3,''],
+['ba9','bas','Preparar a mala dos noivos para a noite',0.4,2,''],
+['ba10','bas','Definir ponto de encontro e horário de chegada da equipe',0.4,2,''],
+['ba11','bas','Olhar a previsão do tempo e acionar o plano B se precisar',0.15,3,''],
+['ba12','bas','Fazer uma refeição completa antes de se arrumar',0.03,2,''],
+['ba13','bas','Reservar um momento a dois antes da cerimônia',0.03,2,'O dia passa rápido demais para não ter esse intervalo.'],
+['po1','pos','Definir o destino da lua de mel',11,2,'Orce à parte do casamento para não misturar as contas.'],
+['po2','pos','Solicitar as férias no trabalho',8,3,''],
+['po3','pos','Reservar passagens e hospedagem da lua de mel',6,3,''],
+['po4','pos','Conferir passaportes, vistos e vacinas',6,3,''],
+['po5','pos','Recolher os pertences no espaço',-0.1,2,''],
+['po6','pos','Devolver os itens alugados no prazo',-0.2,2,''],
+['po7','pos','Conferir se todos os pagamentos foram quitados',-0.3,3,''],
+['po8','pos','Guardar e preservar o vestido',-1,1,''],
+['po10','pos','Enviar os cartões de agradecimento',-2,1,''],
+['po9','pos','Escolher as fotos e fechar o álbum',-3,2,'']
+];
+const CATEGORIAS_PADRAO = [
+  ['espaco','Espaço e estrutura',18],['buffet','Buffet, bar e bolo',30],['deco','Decoração e flores',14],
+  ['foto','Foto e vídeo',10],['musica','Música e atrações',7],['traje','Traje e beleza',8],
+  ['assessoria','Assessoria e cerimônia',5],['papelaria','Convites, papelaria e lembranças',3],
+  ['reserva','Reserva para imprevistos',5],['outros','Outros',0]
+];
+/* CATEGORIAS agora vive no estado (S.categorias) para poder ser editada/excluída */
+function getCats(){ return (typeof S!=='undefined' && S && Array.isArray(S.categorias) && S.categorias.length) ? S.categorias : CATEGORIAS_PADRAO; }
+const STATUS = {
+  nao:       {rot:'Não iniciado', cls:'',        curto:'não iniciado'},
+  andamento: {rot:'Em andamento', cls:'st-and',  curto:'em andamento'},
+  feito:     {rot:'Concluído',    cls:'st-feito',curto:'concluído'},
+  cancelado: {rot:'Cancelado',    cls:'st-canc', curto:'cancelado'}
+};
+/* =====================================================================
+   SEED — proposta Serra dos Cristais (Vale Verde) já pré-preenchida
+===================================================================== */
+function estadoInicial(){
+  return {
+    config:{ data:'2027-10-01', local:'Serra dos Cristais · Vale Verde', n1:'Vanessa', n2:'Thiago',
+             convidados:120, assessoria:'Vale Verde (Silmara Lemos)', teto:234510, tema:'dia' },
+    tarefas:{}, extras:[],
+    previsto:{ espaco:45000, buffet:70000, deco:40000, foto:18000, musica:15000, traje:15000,
+               assessoria:12510, papelaria:4000, reserva:12000, outros:3000 },
+    categorias: JSON.parse(JSON.stringify(CATEGORIAS_PADRAO)),
+    contratos:[ contratoSerra() ]
+  };
+}
+function contratoSerra(){
+  return {
+    id:'c-serra', seed:true,
+    fornecedor:'Serra dos Cristais (Vale Verde)',
+    objeto:'Pacote completo para 120 convidados — espaço, buffet, decoração, DJ/som/iluminação e cerimonial',
+    categoria:'espaco',
+    valorTotal:182510,
+    rateio:{ espaco:45000, buffet:70000, deco:40000, musica:15000, assessoria:12510 },
+    dataAssinatura:'',
+    pago:0,
+    planos:[
+      {id:'a', nome:'10% entrada + 90% em boletos', entradaPct:10, fluxoPct:90},
+      {id:'b', nome:'30% entrada + 70% em boletos', entradaPct:30, fluxoPct:70}
+    ],
+    planoEscolhido:null,
+    fluxoMeses: defaultFluxoMeses(),
+    parcelas:[],
+    inclusos:[
+      'Espaço completo: estacionamento, segurança, bombeiros, limpeza, gerador e climatização',
+      'Bancos para cerimônia, mesas e cadeiras para os convidados',
+      'Suítes completas com banheiro e camarim privativo',
+      'Cozinha industrial equipada',
+      'Buffet personalizado: cardápio sob medida, chef, maître e garçons',
+      'Bolo de corte, Le Creusets, taças, talheres e pratos',
+      'Decoração interna: mesa do bolo, hall, mesas, arranjos com flores da estação na paleta',
+      'Decoração externa: cadeiras, aparador, altar e caminho decorados',
+      'DJ, som e iluminação: GRID 4x3, lasers, LEDTree, moving head, 2 monitores 55", som completo',
+      'Planejamento: reuniões, administração, gerente de eventos e equipe do cerimonial no dia'
+    ],
+    extras:[
+      'Bartender open bar',
+      'Chope open bar',
+      'Decor arco de flores colorido',
+      'Decor aéreo cerimônia',
+      'Decor upgrade inspiração',
+      'Doces finos — 600 unidades'
+    ],
+    obs:'Pacote essencial R$ 131.700 + itens extras R$ 50.810 = R$ 182.510. Boletos mensais até 30 dias antes da festa. Validade da proposta: 16/08/2026. Consultora: Silmara Lemos · (11) 94216-7994.'
+  };
+}
+/* =====================================================================
+   ESTADO
+===================================================================== */
+let S = estadoInicial();
+/* remove formatos de pagamento duplicados (mesma entrada + fluxo) e reindexa ids */
+function dedupPlanos(c){
+  if(!c.planos||!c.planos.length) return;
+  const vistos={}, limpos=[];
+  c.planos.forEach(p=>{ const chave=`${p.entradaPct}-${p.fluxoPct}`;
+    if(!vistos[chave]){ vistos[chave]=1; limpos.push(p); } });
+  limpos.forEach((p,i)=>p.id=String.fromCharCode(97+i));
+  if(c.planoEscolhido && !limpos.some(p=>p.id===c.planoEscolhido)) c.planoEscolhido=null;
+  c.planos=limpos;
+}
+async function carregarDados(){
+  S = estadoInicial();
+  try{ const raw = await store.get(CHAVE);
+    if(raw){ const p=JSON.parse(raw);
+      S.config=Object.assign(S.config,p.config||{}); S.tarefas=p.tarefas||{}; S.extras=p.extras||[];
+      S.previsto=p.previsto||S.previsto; S.contratos=p.contratos||S.contratos;
+      S.categorias=(Array.isArray(p.categorias)&&p.categorias.length)?p.categorias:S.categorias; }
+  }catch(e){}
+  S.contratos.forEach(dedupPlanos);
+  Object.keys(S.tarefas).forEach(k=>{ const t=S.tarefas[k]; if(!t.status) t.status = t.feito?'feito':'nao'; });
+}
+let timer=null;
+function salvar(){ clearTimeout(timer); timer=setTimeout(async()=>{ try{ await store.set(CHAVE, JSON.stringify(S)); flagSalvo(); }catch(e){} },300); }
+function flagSalvo(){ const f=$('#savedFlag'); if(!f) return; f.classList.add('on'); clearTimeout(f._t); f._t=setTimeout(()=>f.classList.remove('on'),1200); }
+/* =====================================================================
+   UTILITÁRIOS
+===================================================================== */
+function $(s){ return document.querySelector(s); }
+function $$(s){ return [...document.querySelectorAll(s)]; }
+function esc(s){ return String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
+const brl = n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(n||0);
+const brlCurto = n=>{ n=n||0; if(Math.abs(n)>=1e6) return 'R$ '+(n/1e6).toFixed(1).replace('.',',')+' mi';
+  if(Math.abs(n)>=1000) return 'R$ '+Math.round(n/1000)+' mil'; return brl(n); };
+const num = s=>{ const v=String(s==null?'':s).replace(/[^\d]/g,''); return v?parseInt(v,10):0; };
+const dataBR = d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'';
+const mesAno = d=>d.toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace('.','').replace(' de ',' ');
+const isoDate = d=>d.toISOString().slice(0,10);
+function casamentoDate(){ return new Date((S.config.data||'2027-10-01')+'T16:00:00'); }
+function prazoDe(m){ return new Date(casamentoDate().getTime() - m*30.44*86400000); }
+function diasAte(d){ return Math.ceil((d-new Date())/86400000); }
+function defaultFluxoMeses(){ const alvo=new Date('2027-10-01T12:00:00'); alvo.setMonth(alvo.getMonth()-1);
+  const m=Math.round((alvo-new Date())/(30.44*86400000)); return Math.max(1, Math.min(18, m)); }
+function todas(){ return TAREFAS.map(t=>({id:t[0],f:t[1],t:t[2],m:t[3],p:t[4],n:t[5]||''})).concat(S.extras.map(e=>({...e,extra:true}))); }
+function reg(id){ if(!S.tarefas[id]) S.tarefas[id]={status:'nao',quem:'',com:''}; return S.tarefas[id]; }
+function stat(id){ return (S.tarefas[id]||{}).status || 'nao'; }
+function situacao(t){ const s=stat(t.id);
+  if(s==='feito'||s==='cancelado') return s;
+  if(s==='andamento') return 'andamento';
+  const d=diasAte(prazoDe(t.m));
+  if(d<0) return 'atrasada'; if(d<=60) return 'agora'; if(d<=150) return 'breve'; return 'depois'; }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2600); }
+function responsaveis(){ const a=[S.config.n1,S.config.n2,'Os dois']; a.push(S.config.assessoria?S.config.assessoria:'Assessoria'); return a; }
+const RESERVA_RX = /reserva|entrada|sinal|1[ªa]?\s*parcela|primeira/i;
+function ehReserva(rot,i){ return RESERVA_RX.test(rot||'') || i===0; }
+/* =====================================================================
+   PLANO DE PAGAMENTO — gera parcelas a partir do formato escolhido
+===================================================================== */
+function gerarParcelas(c, plano){
+  const total=c.valorTotal||0;
+  const entrada=Math.round(total*plano.entradaPct/100);
+  const fluxo=total-entrada;
+  const meses=Math.max(1, c.fluxoMeses||defaultFluxoMeses());
+  const base=c.dataAssinatura?new Date(c.dataAssinatura+'T12:00:00'):new Date();
+  const parc=[{rotulo:`Entrada ${plano.entradaPct}%`, valor:entrada, vencimento:isoDate(base), pago:false}];
+  const fim=new Date(casamentoDate()); fim.setDate(1); fim.setMonth(fim.getMonth()-1);
+  const mensal=Math.round(fluxo/meses);
+  for(let i=1;i<=meses;i++){
+    const d=new Date(fim); d.setMonth(d.getMonth()-(meses-i));
+    const val = i===meses ? fluxo-mensal*(meses-1) : mensal;
+    parc.push({rotulo:`Boleto ${i}/${meses}`, valor:val, vencimento:isoDate(d), pago:false});
+  }
+  return parc;
+}
+function escolherPlano(cid, planoId){
+  const c=S.contratos.find(x=>x.id===cid); if(!c||!c.planos) return;
+  const plano=c.planos.find(p=>p.id===planoId); if(!plano) return;
+  c.planoEscolhido=planoId; c.parcelas=gerarParcelas(c,plano);
+  salvar(); render(); toast('Formato aplicado — parcelas geradas');
+}
+/* =====================================================================
+   CÁLCULOS
+===================================================================== */
+function progresso(){
+  const ts=todas().filter(t=>stat(t.id)!=='cancelado');
+  let pt=0,pfFeito=0,andando=0,feitas=0;
+  ts.forEach(t=>{ pt+=t.p; const s=stat(t.id);
+    if(s==='feito'){ pfFeito+=t.p; feitas++; } else if(s==='andamento') andando++; });
+  const andPeso = ts.filter(t=>stat(t.id)==='andamento').reduce((a,t)=>a+t.p,0);
+  return { pct: pt?Math.round((pfFeito+andPeso*0.5)/pt*100):0, pctFeito: pt?Math.round(pfFeito/pt*100):0,
+           pctAnd: pt?Math.round(andPeso*0.5/pt*100):0, feitas, andando, total:ts.length };
+}
+function janela(fid){
+  const ts=todas().filter(t=>t.f===fid); if(!ts.length) return null;
+  const ms=ts.map(t=>t.m); const ini=prazoDe(Math.max(...ms)), fim=prazoDe(Math.min(...ms));
+  const dias=Math.max(1,Math.round((fim-ini)/86400000)); const hoje=new Date();
+  return {ini,fim,dias,estado: hoje<ini?'futura':(hoje>fim?'vencida':'aberta')};
+}
+function previstoDe(c){ if(S.previsto[c]!=null) return S.previsto[c];
+  const x=getCats().find(k=>k[0]===c); return Math.round((S.config.teto||0)*(x?x[2]:0)/100); }
+function pagoDo(c){ return (c.parcelas&&c.parcelas.length) ? c.parcelas.filter(p=>p.pago).reduce((a,p)=>a+(p.valor||0),0) : (c.pago||0); }
+function distribuiContrato(c, porCat){
+  const total=c.valorTotal||0; const pg=pagoDo(c);
+  if(c.rateio && Object.keys(c.rateio).length){
+    const somaR=Object.values(c.rateio).reduce((a,v)=>a+(v||0),0)||1;
+    Object.entries(c.rateio).forEach(([cat,v])=>{ if(!porCat[cat]) porCat[cat]={contratado:0,pago:0};
+      porCat[cat].contratado += v||0; porCat[cat].pago += Math.round(pg*(v||0)/somaR); });
+  } else { const cat=porCat[c.categoria]?c.categoria:'outros';
+    porCat[cat].contratado+=total; porCat[cat].pago+=pg; }
+}
+function totaisOrc(){
+  let contratado=0,pago=0; const porCat={};
+  getCats().forEach(c=>porCat[c[0]]={contratado:0,pago:0});
+  S.contratos.forEach(c=>{ distribuiContrato(c,porCat); contratado+=c.valorTotal||0; pago+=pagoDo(c); });
+  return {contratado,pago,porCat,teto:S.config.teto||0};
+}
+function nomeCat(id){ const c=getCats().find(x=>x[0]===id); return c?c[1]:'Outros'; }
+/* =====================================================================
+   TOPO
+===================================================================== */
+function renderTopo(){
+  $('#markHolder').innerHTML = monogramaSVG('mark');
+  const d=diasAte(casamentoDate());
+  $('#countdown').textContent = d>1?`FALTAM ${d} DIAS`:(d===1?'FALTA 1 DIA':(d===0?'É HOJE':'CASADOS'));
+  $('#nomes').innerHTML = `${esc(S.config.n1)} <em>&amp;</em> ${esc(S.config.n2)}`;
+  const dt=casamentoDate().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  $('#factDataTxt').textContent = dt;
+  $('#factLocalTxt').textContent = S.config.local || 'toque para definir';
+  document.title = `${S.config.n1} & ${S.config.n2} · ${casamentoDate().toLocaleDateString('pt-BR')}`;
+}
+/* =====================================================================
+   COCKPIT
+===================================================================== */
+function segHTML(nOn,nHalf,nOver){
+  let h=''; for(let i=0;i<10;i++){ let c=''; if(i<nOn) c='on'; else if(i<nOn+nHalf) c='half'; if(nOver && i<nOver) c='over'; h+=`<i class="${c}"></i>`; }
+  return h;
+}
+function renderKPIs(){
+  const pr=progresso(), o=totaisOrc();
+  $('#kJornada').textContent = pr.pct+'%';
+  $('#kJornadaSub').textContent = `${pr.feitas} concluídas · ${pr.andando} em andamento · de ${pr.total}`;
+  $('#segJornada').innerHTML = segHTML(Math.round(pr.pctFeito/10), Math.round(pr.pctAnd/10), 0);
+  const pc = o.teto?Math.round(o.contratado/o.teto*100):0, pp = o.teto?Math.round(o.pago/o.teto*100):0;
+  $('#kOrc').textContent = pc+'%';
+  $('#kOrcSub').textContent = o.teto?`${brlCurto(o.contratado)} de ${brlCurto(o.teto)} · pago ${brlCurto(o.pago)}`:'defina o teto em Ajustes';
+  const over = pc>100 ? 10 : 0;
+  $('#segOrc').innerHTML = segHTML(Math.min(10,Math.round(pp/10)), Math.max(0,Math.min(10,Math.round(pc/10))-Math.round(pp/10)), over);
+}
+function renderCockpit(){
+  const o=totaisOrc();
+  $('#sTeto').textContent = o.teto?brlCurto(o.teto):'—';
+  $('#sTetoSub').textContent = o.teto?`${brl(Math.round(o.teto/(S.config.convidados||1)))} / convidado`:'defina em Ajustes';
+  $('#sContratado').textContent = brlCurto(o.contratado);
+  $('#sContratadoSub').textContent = o.teto?`${Math.round(o.contratado/o.teto*100)}% do teto`:`${S.contratos.length} contrato(s)`;
+  $('#sPago').textContent = brlCurto(o.pago);
+  $('#sPagoSub').textContent = o.contratado?`${Math.round(o.pago/o.contratado*100)}% do contratado`:'nada pago ainda';
+  const foco = todas().filter(t=>['nao','andamento'].includes(stat(t.id)))
+    .map(t=>({t,d:diasAte(prazoDe(t.m))})).filter(x=>x.d<=60).sort((a,b)=>(b.t.p-a.t.p)||(a.d-b.d)).slice(0,6);
+  $('#focoCount').textContent = foco.length?foco.length+' itens':'em dia';
+  $('#foco').innerHTML = foco.length?foco.map(x=>focoItemHTML(x.t)).join('')
+    :`<div class="empty"><div class="big">Nada em atraso</div>Aproveitem. Voltem aqui em algumas semanas.</div>`;
+  const linhas = getCats().filter(c=>previstoDe(c[0])>0||o.porCat[c[0]].contratado>0)
+    .sort((a,b)=>o.porCat[b[0]].contratado-o.porCat[a[0]].contratado).slice(0,5);
+  $('#miniOrc').innerHTML = o.teto?linhas.map(c=>{
+    const pv=previstoDe(c[0]),ct=o.porCat[c[0]].contratado,pg=o.porCat[c[0]].pago,over=pv>0&&ct>pv;
+    return `<div class="catRow"><div class="catTop"><div class="catName">${c[1]}</div>
+      <div class="catVals">${brlCurto(ct)} de ${brlCurto(pv)}</div></div>
+      <div class="track ${over?'over':''}"><i class="contratado" style="width:${pv?Math.min(100,ct/pv*100):0}%"></i>
+      <i class="pago" style="width:${pv?Math.min(100,pg/pv*100):0}%"></i></div></div>`;
+  }).join(''):`<div class="empty"><div class="big">Sem teto definido</div>Informe quanto pretendem investir e eu distribuo pelas categorias.</div>`;
+}
+function focoItemHTML(t){
+  const sit=situacao(t), prazo=prazoDe(t.m);
+  const rot={atrasada:'atrasada',agora:'agora',breve:'em breve'}[sit]||'';
+  return `<div class="task"><div class="taskMain"><div class="body">
+    <div class="ttitle">${esc(t.t)}</div>
+    <div class="tmeta"><span class="pill ${sit}">${rot} · ${mesAno(prazo)}</span></div></div></div></div>`;
+}
+/* =====================================================================
+   JORNADA
+===================================================================== */
+const ROT={atrasada:'atrasada',agora:'agora',breve:'em breve',depois:'depois'};
+function tarefaHTML(t){
+  const r=S.tarefas[t.id]||{}; const s=stat(t.id); const sit=situacao(t); const prazo=prazoDe(t.m);
+  let pill;
+  if(s==='feito') pill=`<span class="pill st-feito">concluído</span>`;
+  else if(s==='cancelado') pill=`<span class="pill st-canc">cancelado</span>`;
+  else if(s==='andamento') pill=`<span class="pill st-and">em andamento · ${mesAno(prazo)}</span>`;
+  else pill=`<span class="pill ${sit}">${ROT[sit]} · ${mesAno(prazo)}</span>`;
+  const segBtn=(k,cls,ic,lab)=>`<button class="${cls}" data-inlinest="${t.id}:${k}" aria-pressed="${s===k}" title="${lab}" aria-label="${lab}">${ic}</button>`;
+  return `<div class="task s-${s}">
+    <div class="taskMain">
+      <div class="segStatus">
+        ${segBtn('nao','b-nao',IC.circle,'Não iniciado')}
+        ${segBtn('andamento','b-and',IC.play,'Em andamento')}
+        ${segBtn('feito','b-feito',IC.check,'Concluído')}
+        ${segBtn('cancelado','b-canc',IC.x,'Cancelado')}
+      </div>
+      <div class="body">
+        <div class="ttitle">${esc(t.t)}</div>
+        ${t.n?`<div class="tnote">${esc(t.n)}</div>`:''}
+        <div class="tmeta">
+          ${pill}
+          <select class="quemSel" data-quem="${t.id}">
+            <option value="">responsável…</option>
+            ${responsaveis().map(q=>`<option value="${esc(q)}" ${r.quem===q?'selected':''}>${esc(q)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="comBox">
+          <textarea data-com="${t.id}" placeholder="Comentário: orçamentos, quem indicou, o que ficou combinado…">${esc(r.com||'')}</textarea>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+let filtro='tudo';
+function passa(t){ const s=stat(t.id), sit=situacao(t);
+  switch(filtro){
+    case 'abertas': return s==='nao'||s==='andamento';
+    case 'andamento': return s==='andamento';
+    case 'atrasadas': return sit==='atrasada';
+    case 'agora': return sit==='atrasada'||sit==='agora';
+    case 'alta': return t.p===3 && (s==='nao'||s==='andamento');
+    case 'feitas': return s==='feito';
+    default: return true; } }
+function renderJornada(){
+  const ts=todas();
+  const c={tudo:ts.length,abertas:0,andamento:0,atrasadas:0,agora:0,alta:0,feitas:0};
+  ts.forEach(t=>{ const s=stat(t.id), sit=situacao(t);
+    if(s==='nao'||s==='andamento') c.abertas++;
+    if(s==='andamento') c.andamento++;
+    if(sit==='atrasada'){c.atrasadas++;c.agora++;} else if(sit==='agora') c.agora++;
+    if(t.p===3&&(s==='nao'||s==='andamento')) c.alta++;
+    if(s==='feito') c.feitas++; });
+  Object.keys(c).forEach(k=>{const e=$('#n-'+k); if(e)e.textContent=c[k];});
+  const abertos=$$('.frente.open').map(e=>e.dataset.f);
+  $('#frentes').innerHTML = FRENTES.map(f=>{
+    const da=ts.filter(t=>t.f===f[0]); const vis=da.filter(passa);
+    const feitas=da.filter(t=>stat(t.id)==='feito').length;
+    const andando=da.filter(t=>stat(t.id)==='andamento').length;
+    const validas=da.filter(t=>stat(t.id)!=='cancelado').length||1;
+    const j=janela(f[0]);
+    const est = j.estado==='aberta'?`<b class="aberta">janela aberta</b>`
+      : j.estado==='futura'?`<b class="futura">abre em ${diasAte(j.ini)} dias</b>`
+      : `<b class="vencida">janela encerrada</b>`;
+    if(!vis.length && filtro!=='tudo') return '';
+    return `<div class="frente ${abertos.includes(f[0])?'open':''}" data-f="${f[0]}">
+      <button class="fhead" data-frente="${f[0]}">
+        <span class="code h-${f[4]}">${f[1]}</span>
+        <span class="fmeta"><span class="fname">${f[2]}</span>
+          <span class="fjanela">${mesAno(j.ini)} → ${mesAno(j.fim)} · ${est}</span></span>
+        <span class="fpct">${feitas}/${da.length}</span>
+        <span class="chev">${IC.chev}</span>
+      </button>
+      <div class="fbarWrap">
+        <i style="flex:0 0 ${feitas/validas*100}%; background:var(--verdePuro)"></i>
+        <i style="flex:0 0 ${andando/validas*100}%; background:var(--oceanPuro)"></i>
+        <i style="flex:1; background:var(--lineSoft)"></i>
+      </div>
+      <div class="ftasks"><div class="fdesc">${f[3]}</div>
+        ${vis.map(tarefaHTML).join('')||'<div class="empty">Nada aqui com esse filtro.</div>'}</div>
+    </div>`;
+  }).join('');
+}
+/* =====================================================================
+   ORÇAMENTO
+===================================================================== */
+function parcelasAgregadas(){
+  const arr=[];
+  S.contratos.forEach(c=>{
+    if(c.parcelas&&c.parcelas.length){
+      c.parcelas.forEach((p,i)=>arr.push({cid:c.id,i,forn:c.fornecedor,cat:c.categoria,
+        rotulo:p.rotulo||('Parcela '+(i+1)), valor:p.valor||0, venc:p.vencimento||'', pago:!!p.pago, reserva:ehReserva(p.rotulo,i)}));
+    } else if((c.valorTotal||0)>0){
+      arr.push({cid:c.id,i:-1,forn:c.fornecedor,cat:c.categoria,rotulo: c.planos&&c.planos.length?'aguardando formato':'Pagamento único',
+        valor:c.valorTotal||0, venc:'', pago:(c.pago||0)>=(c.valorTotal||0)&&(c.valorTotal||0)>0, reserva:false, semPlano: c.planos&&c.planos.length&&!c.planoEscolhido});
+    }
+  });
+  arr.sort((a,b)=>{ if(!a.venc&&!b.venc) return 0; if(!a.venc) return 1; if(!b.venc) return -1; return a.venc<b.venc?-1:1; });
+  return arr;
+}
+function renderFluxoMensal(parc){
+  const comData=parc.filter(p=>p.venc);
+  if(!comData.length){ $('#fluxoMensal').innerHTML=`<div class="empty">Escolha o formato de pagamento nos contratos para ver o fluxo mês a mês.</div>`; return; }
+  const map={};
+  comData.forEach(p=>{ const k=p.venc.slice(0,7); if(!map[k]) map[k]={pago:0,fut:0}; if(p.pago) map[k].pago+=p.valor; else map[k].fut+=p.valor; });
+  const keys=Object.keys(map).sort();
+  const maxV=Math.max(...keys.map(k=>map[k].pago+map[k].fut),1);
+  const hojeK=new Date().toISOString().slice(0,7);
+  $('#fluxoMensal').innerHTML = keys.map(k=>{
+    const m=map[k]; const tot=m.pago+m.fut; const pass=k<hojeK;
+    const d=new Date(k+'-01T12:00:00');
+    return `<div class="flowRow">
+      <div class="flowMes ${pass?'pass':''}">${d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('.','')}</div>
+      <div class="flowBar"><i class="pago" style="width:${m.pago/maxV*100}%"></i><i class="fut" style="width:${m.fut/maxV*100}%"></i></div>
+      <div class="flowVal ${pass?'pass':''}">${brlCurto(tot)}</div></div>`;
+  }).join('');
+}
+/* itens reais (contratos / fatias de rateio) que caem em uma categoria */
+function itensCategoria(cat){
+  const items=[];
+  S.contratos.forEach(c=>{
+    const temRateio = c.rateio && Object.keys(c.rateio).length;
+    if(temRateio){
+      if(c.rateio[cat]!=null){
+        const somaR=Object.values(c.rateio).reduce((a,v)=>a+(v||0),0)||1;
+        const pg=pagoDo(c);
+        items.push({cid:c.id, tipo:'rateio', cat, nome:c.fornecedor, valor:c.rateio[cat]||0,
+          pago:Math.round(pg*(c.rateio[cat]||0)/somaR), togglePago:false});
+      }
+    } else if(c.categoria===cat){
+      const pg=pagoDo(c); const temParc=c.parcelas&&c.parcelas.length;
+      items.push({cid:c.id, tipo:'contrato', cat, nome:c.fornecedor, valor:c.valorTotal||0,
+        pago:pg, quit: pg>=(c.valorTotal||0)&&(c.valorTotal||0)>0, temParcelas:temParc, togglePago:!temParc});
+    }
+  });
+  return items;
+}
+function itemCategoriaHTML(it){
+  const rateio = it.tipo==='rateio';
+  const chk = it.togglePago
+    ? `<button class="ci-chk" data-itempay="${it.cid}" aria-label="Marcar pago">${IC.check}</button>`
+    : `<div class="ci-dot">${IC.dot}</div>`;
+  const meta = rateio ? 'fatia do pacote (rateio)'
+    : (it.temParcelas ? 'contrato com parcelas' : (it.quit?'quitado':(it.pago>0?'pago '+brlCurto(it.pago):'a pagar')));
+  const editKey = rateio ? `data-itemedit="${it.cid}:${it.cat}"` : `data-editc="${it.cid}"`;
+  const delKey  = rateio ? `data-itemdel="${it.cid}:${it.cat}"` : `data-delc="${it.cid}"`;
+  const paga = (it.togglePago && it.quit);
+  return `<div class="catItem ${paga?'paga':''}">
+    ${chk}
+    <div class="ci-body">
+      <div class="ci-name">${esc(it.nome||'Fornecedor')} ${rateio?'<span class="rtag">rateio</span>':''}</div>
+      <div class="ci-meta">${meta}</div>
+    </div>
+    <div class="ci-val">${brl(it.valor)}</div>
+    <button class="ci-act" ${editKey} title="Editar linha" aria-label="Editar">${IC.pencil}</button>
+    <button class="ci-act del" ${delKey} title="Excluir linha" aria-label="Excluir">${IC.trash}</button>
+  </div>`;
+}
+/* editar/excluir a FATIA de rateio de um contrato numa categoria */
+function formItemRateio(cid, cat){
+  const c=S.contratos.find(x=>x.id===cid); if(!c) return '';
+  const val=(c.rateio&&c.rateio[cat])||0;
+  return `<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Editar linha</h2><button class="x" data-close>×</button></div>
+  <div class="hint">Esta linha é a fatia do contrato <b>${esc(c.fornecedor)}</b> nesta categoria. Ajuste o valor, mova para outra categoria ou renomeie o fornecedor.</div>
+  <div class="field"><label>Fornecedor</label><input id="ri_forn" value="${esc(c.fornecedor)}"></div>
+  <div class="field"><label>Categoria</label><select id="ri_cat">${getCats().map(x=>`<option value="${x[0]}" ${x[0]===cat?'selected':''}>${esc(x[1])}</option>`).join('')}</select></div>
+  <div class="field"><label>Valor desta fatia (R$)</label><input id="ri_val" inputmode="numeric" value="${val.toLocaleString('pt-BR')}"></div>
+  <div class="btnRow"><button class="btn acc wide" data-saveitem="${cid}:${cat}">Salvar linha</button></div>
+  <div class="hint" style="margin-top:12px">Para mexer no valor total, nas parcelas e nas formas de pagamento do contrato inteiro, use o botão abaixo.</div>
+  <div class="btnRow"><button class="btn ghost wide" data-editc="${cid}">Abrir contrato completo</button></div>`;
+}
+function salvarItemRateio(cid, cat){
+  const c=S.contratos.find(x=>x.id===cid); if(!c) return;
+  if(!c.rateio) c.rateio={};
+  const novoForn=$('#ri_forn').value.trim()||c.fornecedor;
+  const novaCat=$('#ri_cat').value; const val=num($('#ri_val').value);
+  c.fornecedor=novoForn;
+  if(novaCat!==cat) delete c.rateio[cat];
+  if(val>0) c.rateio[novaCat]=val; else delete c.rateio[novaCat];
+  salvar(); fecharSheet(); render(); toast('Linha atualizada');
+}
+function excluirItemRateio(cid, cat){
+  const c=S.contratos.find(x=>x.id===cid); if(!c||!c.rateio) return;
+  delete c.rateio[cat];
+  salvar(); render(); toast('Linha removida desta categoria');
+}
+function novoGastoCategoria(cat){
+  abrirSheet(formContrato({id:'c'+Date.now(), fornecedor:'', categoria:cat, objeto:'', valorTotal:0,
+    dataAssinatura:'', pago:0, parcelas:[], rateio:{}, planos:[], obs:''}));
+}
+function renderOrcamento(){
+  const o=totaisOrc(); $('#inpTeto').value = o.teto?o.teto.toLocaleString('pt-BR'):'';
+  const parc=parcelasAgregadas();
+  const pago=parc.filter(p=>p.pago).reduce((a,p)=>a+p.valor,0);
+  const total=parc.reduce((a,p)=>a+p.valor,0);
+  const prox=parc.filter(p=>!p.pago&&p.venc).sort((a,b)=>a.venc<b.venc?-1:1)[0];
+  $('#payPago').textContent=brlCurto(pago); $('#payFalta').textContent=brlCurto(total-pago);
+  $('#payProx').textContent=prox?dataBR(prox.venc):(parc.length?'defina formato':'—');
+  $('#payResumo').textContent = parc.length?`${parc.filter(p=>p.pago).length}/${parc.length} pagas`:'sem parcelas';
+  renderFluxoMensal(parc);
+  let soma=0;
+  $('#cats').innerHTML = getCats().map(c=>{
+    const oc=o.porCat[c[0]]||{contratado:0,pago:0};
+    const pv=previstoDe(c[0]); soma+=pv;
+    const ct=oc.contratado,pg=oc.pago,over=pv>0&&ct>pv;
+    const itens=itensCategoria(c[0]);
+    const itensHTML = itens.length ? `<div class="catItems">${itens.map(it=>itemCategoriaHTML(it)).join('')}</div>` : '';
+    const dupTag = itens.length>1 ? `<span class="dup"> · ${itens.length} itens somam ${brlCurto(ct)}</span>` : '';
+    return `<div class="catBlock">
+      <div class="catHead"><div style="flex:1;min-width:0">
+        <div class="catName">${esc(c[1])}</div>
+        <div class="catSum">previsto ${brl(pv)} · contratado ${brl(ct)} · pago ${brl(pg)}${over?` · <span class="dup">estourou ${brl(ct-pv)}</span>`:''}${dupTag}</div>
+      </div><div class="catActions">
+        <input class="catEdit mono" data-cat="${c[0]}" value="${pv.toLocaleString('pt-BR')}" inputmode="numeric" title="Valor previsto">
+        <button class="catBtn" data-catedit="${c[0]}" title="Renomear categoria" aria-label="Renomear">${IC.pencil}</button>
+        <button class="catBtn del" data-catdel="${c[0]}" title="Excluir categoria" aria-label="Excluir">${IC.trash}</button>
+      </div></div>
+      <div class="track ${over?'over':''}" style="margin-top:9px"><i class="contratado" style="width:${pv?Math.min(100,ct/pv*100):0}%"></i>
+      <i class="pago" style="width:${pv?Math.min(100,pg/pv*100):0}%"></i></div>
+      ${itensHTML}
+      <button class="ci-add" data-additem="${c[0]}">＋ adicionar gasto nesta categoria</button>
+    </div>`;
+  }).join('') + `<div class="btnRow"><button class="btn ghost wide" data-catadd="1">＋ Adicionar categoria</button></div>`;
+  const dif=soma-o.teto;
+  $('#somaCats').textContent = o.teto?(Math.abs(dif)<50?'fecha com o teto':(dif>0?`${brlCurto(dif)} acima`:`${brlCurto(-dif)} livres`)):'';
+}
+/* =====================================================================
+   CONTRATOS — seletor de formato editável / removível
+===================================================================== */
+function planPickHTML(c){
+  const total=c.valorTotal||0;
+  const meses=c.fluxoMeses||defaultFluxoMeses();
+  const opts=(c.planos||[]).map(p=>{
+    const entrada=Math.round(total*p.entradaPct/100);
+    const mensal=meses?Math.round((total-entrada)/meses):0;
+    const sel=c.planoEscolhido===p.id;
+    return `<div class="planOpt ${sel?'sel':''}">
+      <button class="planOptPick" data-plano="${c.id}:${p.id}" aria-pressed="${sel}">
+        <div class="poT"><span class="poCheck">${IC.check}</span>${esc(p.nome)}</div>
+        <div class="poS">entrada ${brlCurto(entrada)} · ${meses}x de ${brlCurto(mensal)}${sel?' · aplicado':''}</div>
+      </button>
+      <div class="planOptActs">
+        <button class="poAct" data-planoedit="${c.id}:${p.id}" title="Editar formato" aria-label="Editar">${IC.pencil}</button>
+        <button class="poAct del" data-planodel="${c.id}:${p.id}" title="Excluir formato" aria-label="Excluir">${IC.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="planPick">
+    <div class="planPickHd">
+      <div><div class="planPickT">Formato de pagamento</div>
+      <div class="planPickH">Escolham como querem pagar. Podem editar ✎ ou excluir 🗑 cada opção.</div></div>
+      <button class="btn soft" data-planoadd="${c.id}" style="padding:8px 12px;font-size:12px">＋ Formato</button>
+    </div>
+    <div class="planOptsV">${opts||'<div class="empty" style="padding:16px">Nenhum formato ainda. Toque em ＋ Formato para adicionar.</div>'}</div>
+    <div class="mesesRow">Boletos mensais: <input inputmode="numeric" data-meses="${c.id}" value="${meses}"> parcelas
+      <span style="color:var(--inkFaint)">(até ~1 mês antes da festa)</span></div>
+  </div>`;
+}
+function inclusosHTML(c){
+  const inc=(c.inclusos||[]).map(x=>`<div class="inclItem">${IC.check}<span>${esc(x)}</span></div>`).join('');
+  const ext=(c.extras||[]).map(x=>`<div class="inclItem extra">${IC.dot}<span>${esc(x)} <i style="color:var(--rose);font-style:normal">· extra</i></span></div>`).join('');
+  if(!inc&&!ext) return '';
+  return `<div class="inclGrid">${inc}${ext}</div>`;
+}
+function renderContratos(){
+  if(!S.contratos.length){
+    $('#listaContratos').innerHTML=`<div class="card"><div class="empty"><div class="big">Nenhum contrato ainda</div>Ao fechar o primeiro fornecedor, arraste o contrato aqui em cima.</div></div>`; return;
+  }
+  $('#listaContratos').innerHTML=`<div class="card"><div class="cardTitle">Contratos <span class="pill mono">${S.contratos.length}</span></div>`+
+  [...S.contratos].sort((a,b)=>(b.valorTotal||0)-(a.valorTotal||0)).map(c=>{
+    const pg=pagoDo(c), falta=(c.valorTotal||0)-pg, quit=falta<=0&&(c.valorTotal||0)>0;
+    return `<div class="ctr ${c.seed?'seed':''}"><div class="ctrTop">
+      <div style="flex:1;min-width:0"><div class="ctrName">${esc(c.fornecedor||'Fornecedor')}</div>
+        <div class="ctrCat">${nomeCat(c.categoria)}${c.objeto?' · '+esc(c.objeto):''}</div></div>
+      <div style="text-align:right"><div class="ctrVal">${brl(c.valorTotal)}</div>
+        <div class="ctrPay ${quit?'ok':'pend'}">${quit?'quitado':(pg>0?'pago '+brlCurto(pg)+' · faltam '+brlCurto(falta):'a pagar')}</div></div></div>
+      ${inclusosHTML(c)}
+      ${planPickHTML(c)}
+      ${(c.parcelas&&c.parcelas.length)?`<div style="margin-top:12px">`+c.parcelas.map((p,i)=>`<div class="parc ${p.pago?'paga':''} ${ehReserva(p.rotulo,i)?'reserva':''}">
+        <button class="pchk" data-parc="${c.id}:${i}" aria-label="Marcar paga">${IC.check}</button>
+        <span>${esc(p.rotulo||('Parcela '+(i+1)))} ${ehReserva(p.rotulo,i)?'<span class="rtag">reserva</span>':''}${p.vencimento?' · '+dataBR(p.vencimento):''}</span>
+        <span class="pv">${brl(p.valor)}</span></div>`).join('')+`</div>`
+        :''}
+      ${c.obs?`<div class="tnote" style="margin-top:11px">${esc(c.obs)}</div>`:''}
+      <div class="btnRow" style="margin-top:11px">
+        <button class="btn ghost" data-editc="${c.id}" style="padding:7px 13px;font-size:12px">Editar contrato</button>
+        <button class="btn ghost" data-delc="${c.id}" style="padding:7px 13px;font-size:12px;color:var(--rose);border-color:var(--rose)">Excluir</button>
+      </div></div>`;
+  }).join('')+'</div>';
+}
+function render(){ renderTopo(); renderKPIs(); renderCockpit(); renderJornada(); renderOrcamento(); renderContratos(); }
+/* =====================================================================
+   FOLHAS
+===================================================================== */
+function abrirSheet(h){ $('#panel').innerHTML=h; $('#sheet').classList.add('on'); }
+function fecharSheet(){ $('#sheet').classList.remove('on'); }
+document.addEventListener('click', e=>{ if(e.target.matches('[data-close]')) fecharSheet(); });
+function editarFatos(){
+  abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Data e local</h2><button class="x" data-close>×</button></div>
+    <div class="field"><label>Data do casamento</label><input type="date" id="ef_data" value="${S.config.data||''}"></div>
+    <div class="field"><label>Local — endereço ou nome do espaço</label><input type="text" id="ef_local" value="${esc(S.config.local||'')}" placeholder="Espaço · cidade, estado"></div>
+    <div class="hint">O local aparece no cabeçalho e no título da página.</div>
+    <div class="btnRow"><button class="btn acc wide" id="ef_save">Salvar</button></div>`);
+  setTimeout(()=>{ $('#ef_save').onclick=()=>{ S.config.data=$('#ef_data').value||S.config.data; S.config.local=$('#ef_local').value.trim();
+    salvar(); fecharSheet(); render(); syncAjustes(); toast('Atualizado'); }; },20);
+}
+/* =====================================================================
+   FORMATO DE PAGAMENTO — adicionar / editar (folha própria)
+===================================================================== */
+function formPlano(cid, pid){
+  const c=S.contratos.find(x=>x.id===cid); if(!c) return '';
+  const novo=!pid;
+  const p = novo ? {nome:'',entradaPct:10,fluxoPct:90} : (c.planos||[]).find(x=>x.id===pid) || {nome:'',entradaPct:10,fluxoPct:90};
+  return `<div class="panelHead"><h2 style="font-size:19px;font-weight:800">${novo?'Novo formato de pagamento':'Editar formato'}</h2><button class="x" data-close>×</button></div>
+  <div class="hint">Defina a entrada (no fechamento) e o restante em boletos. O nome é opcional — se deixar em branco, eu monto sozinho.</div>
+  <div class="field"><label>Nome do formato (opcional)</label><input id="pl_nome" value="${esc(p.nome||'')}" placeholder="ex.: 10% entrada + 90% em boletos"></div>
+  <div class="two">
+    <div class="field"><label>% de entrada</label><input id="pl_ent" inputmode="numeric" value="${p.entradaPct||0}"></div>
+    <div class="field"><label>% em boletos</label><input id="pl_flu" inputmode="numeric" value="${p.fluxoPct||0}"></div>
+  </div>
+  <div class="hint" id="pl_preview"></div>
+  <div class="btnRow"><button class="btn acc wide" data-saveplano="${cid}:${novo?'novo':pid}">${novo?'Adicionar formato':'Salvar formato'}</button></div>`;
+}
+function salvarPlano(cid, pid){
+  const c=S.contratos.find(x=>x.id===cid); if(!c) return;
+  if(!c.planos) c.planos=[];
+  let ent=num($('#pl_ent').value); let flu=num($('#pl_flu').value);
+  if(ent<0) ent=0; if(ent>100) ent=100;
+  if(!flu) flu=100-ent;
+  let nome=$('#pl_nome').value.trim(); if(!nome) nome=`${ent}% entrada + ${flu}% em boletos`;
+  if(pid==='novo'){
+    const novoId=String.fromCharCode(97+c.planos.length);
+    c.planos.push({id:novoId, nome, entradaPct:ent, fluxoPct:flu});
+  } else {
+    const p=c.planos.find(x=>x.id===pid); if(p){ p.nome=nome; p.entradaPct=ent; p.fluxoPct=flu;
+      if(c.planoEscolhido===pid) c.parcelas=gerarParcelas(c,p); }
+  }
+  dedupPlanos(c);
+  salvar(); fecharSheet(); render(); toast(pid==='novo'?'Formato adicionado':'Formato atualizado');
+}
+function excluirPlano(cid, pid){
+  const c=S.contratos.find(x=>x.id===cid); if(!c||!c.planos) return;
+  c.planos=c.planos.filter(p=>p.id!==pid);
+  if(c.planoEscolhido===pid){ c.planoEscolhido=null; c.parcelas=[]; }
+  dedupPlanos(c);
+  salvar(); render(); toast('Formato excluído');
+}
+/* =====================================================================
+   CATEGORIAS DO ORÇAMENTO — adicionar / renomear / excluir
+===================================================================== */
+function garanteCategoriasNoEstado(){ if(!Array.isArray(S.categorias)||!S.categorias.length) S.categorias=JSON.parse(JSON.stringify(getCats())); }
+function slugCategoria(nome){
+  let base=(nome||'cat').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,14)||'cat';
+  let id=base, n=2; const ids=getCats().map(c=>c[0]);
+  while(ids.includes(id)){ id=base+n; n++; }
+  return id;
+}
+function formCategoria(id){
+  garanteCategoriasNoEstado();
+  const novo=!id;
+  const c = novo ? ['','',0] : (S.categorias.find(x=>x[0]===id) || ['','',0]);
+  const pv = novo ? 0 : previstoDe(id);
+  return `<div class="panelHead"><h2 style="font-size:19px;font-weight:800">${novo?'Nova categoria':'Editar categoria'}</h2><button class="x" data-close>×</button></div>
+  <div class="hint">${novo?'Crie uma linha nova de orçamento (ex.: Hospedagem, Transporte, Lua de mel).':'Renomeie a categoria e ajuste quanto vocês preveem gastar nela.'}</div>
+  <div class="field"><label>Nome da categoria</label><input id="cat_nome" value="${esc(c[1])}" placeholder="ex.: Transporte e logística"></div>
+  <div class="field"><label>Valor previsto (R$)</label><input id="cat_prev" inputmode="numeric" value="${pv?pv.toLocaleString('pt-BR'):''}" placeholder="0"></div>
+  <div class="btnRow"><button class="btn acc wide" data-savecat="${novo?'novo':id}">${novo?'Adicionar categoria':'Salvar'}</button></div>`;
+}
+function salvarCategoria(id){
+  garanteCategoriasNoEstado();
+  const nome=$('#cat_nome').value.trim(); const prev=num($('#cat_prev').value);
+  if(!nome){ toast('Dê um nome para a categoria'); return; }
+  if(id==='novo'){
+    const novoId=slugCategoria(nome);
+    S.categorias.push([novoId, nome, 0]);
+    S.previsto[novoId]=prev;
+  } else {
+    const c=S.categorias.find(x=>x[0]===id); if(c){ c[1]=nome; }
+    S.previsto[id]=prev;
+  }
+  salvar(); fecharSheet(); render(); toast(id==='novo'?'Categoria adicionada':'Categoria atualizada');
+}
+function excluirCategoria(id){
+  garanteCategoriasNoEstado();
+  const oc=totaisOrc().porCat[id];
+  if(oc && oc.contratado>0){
+    if(!confirm('Essa categoria tem valor contratado vindo de um contrato (rateio). Excluir a linha não apaga o contrato, só some com esta divisão. Continuar?')) return;
+  }
+  S.categorias=S.categorias.filter(x=>x[0]!==id);
+  delete S.previsto[id];
+  salvar(); render(); toast('Categoria excluída');
+}
+/* =====================================================================
+   CONTRATO — formulário
+===================================================================== */
+function formContrato(c){
+  c=c||{id:'c'+Date.now(),fornecedor:'',categoria:'outros',objeto:'',valorTotal:0,dataAssinatura:'',pago:0,parcelas:[],rateio:{},planos:[],obs:''};
+  const pt=(c.parcelas||[]).map(p=>`${p.rotulo||'Parcela'} | ${p.valor} | ${p.vencimento||''} | ${p.pago?'pago':''}`).join('\n');
+  const rt=Object.entries(c.rateio||{}).map(([k,v])=>`${k} | ${v}`).join('\n');
+  const pl=(c.planos||[]).map(p=>`${p.nome||''} | ${p.entradaPct} | ${p.fluxoPct}`).join('\n');
+  return `<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Contrato</h2><button class="x" data-close>×</button></div>
+  <div class="field"><label>Fornecedor</label><input id="f_forn" value="${esc(c.fornecedor)}"></div>
+  <div class="field"><label>A que se refere</label><input id="f_obj" value="${esc(c.objeto)}" placeholder="pacote completo para 120 convidados"></div>
+  <div class="two">
+    <div class="field"><label>Categoria principal</label><select id="f_cat">${getCats().map(x=>`<option value="${x[0]}" ${c.categoria===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+    <div class="field"><label>Valor total</label><input id="f_val" inputmode="numeric" value="${(c.valorTotal||0).toLocaleString('pt-BR')}"></div>
+  </div>
+  <div class="field"><label>Rateio por categoria (opcional) — categoria | valor</label>
+    <textarea id="f_rateio" placeholder="buffet | 70000&#10;espaco | 45000&#10;deco | 40000">${esc(rt)}</textarea>
+    <div class="hint">Use quando um pacote cobre várias frentes (ex.: a Serra). Categorias: ${getCats().map(x=>x[0]).join(', ')}.</div></div>
+  <div class="field"><label>Formas de pagamento — nome | % entrada | % fluxo</label>
+    <textarea id="f_planos" placeholder="10% entrada + 90% em boletos | 10 | 90&#10;30% entrada + 70% em boletos | 30 | 70">${esc(pl)}</textarea>
+    <div class="hint">Uma por linha. Também dá para adicionar, editar e excluir cada formato direto no card do contrato.</div></div>
+  <div class="two">
+    <div class="field"><label>Assinatura</label><input type="date" id="f_data" value="${c.dataAssinatura||''}"></div>
+    <div class="field"><label>Nº de boletos mensais</label><input id="f_meses" inputmode="numeric" value="${c.fluxoMeses||defaultFluxoMeses()}"></div>
+  </div>
+  <div class="field"><label>Parcelas manuais — rótulo | valor | aaaa-mm-dd | pago</label>
+    <textarea id="f_parc" placeholder="Entrada | 18251 | 2026-09-10 | pago&#10;Boleto 1 | 13000 | 2026-10-10">${esc(pt)}</textarea>
+    <div class="hint">Preenchido automaticamente ao escolher um formato de pagamento. Você também pode editar aqui.</div></div>
+  <div class="field"><label>Observações</label><textarea id="f_obs" style="min-height:70px">${esc(c.obs)}</textarea></div>
+  <div class="btnRow"><button class="btn acc wide" data-savec="${c.id}">Salvar contrato</button></div>`;
+}
+function lerForm(id){
+  const orig=S.contratos.find(x=>x.id===id)||{};
+  const parcelas=$('#f_parc').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const [r,v,dt,p]=l.split('|').map(x=>(x||'').trim());
+    return {rotulo:r||'Parcela',valor:num(v),vencimento:dt||'',pago:/pago|sim|x|✓/i.test(p||'')};
+  });
+  const rateio={}; $('#f_rateio').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const [k,v]=l.split('|').map(x=>(x||'').trim()); if(k&&num(v)) rateio[k]=num(v); });
+  const planos=$('#f_planos').value.split('\n').map(l=>l.trim()).filter(Boolean).map((l,idx)=>{
+    const [nome,e,f]=l.split('|').map(x=>(x||'').trim());
+    return {id:String.fromCharCode(97+idx), nome:nome||`${num(e)}% + ${num(f)}%`, entradaPct:num(e), fluxoPct:num(f)||100-num(e)};
+  });
+  const d={id, seed:orig.seed, inclusos:orig.inclusos, extras:orig.extras,
+    fornecedor:$('#f_forn').value.trim()||'Fornecedor', objeto:$('#f_obj').value.trim(),
+    categoria:$('#f_cat').value, valorTotal:num($('#f_val').value), dataAssinatura:$('#f_data').value,
+    fluxoMeses:num($('#f_meses').value)||defaultFluxoMeses(), pago:orig.pago||0,
+    rateio, planos, planoEscolhido:orig.planoEscolhido||null, parcelas, obs:$('#f_obs').value.trim()};
+  dedupPlanos(d);
+  return d;
+}
+/* =====================================================================
+   LEITURA DE CONTRATO — pdf.js + parser assertivo
+===================================================================== */
+if(window.pdfjsLib){ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
+const CAT_KW=[
+  ['buffet',/buffet|bufê|gastronom|card[áa]pio|jantar|bebida|open bar|bartender|chope|bolo|docinho|doces|bem.?casado|coquetel/i],
+  ['deco',/decora|arranjo|flor|floral|arco de flores|ilumina|mobili|lounge|cenografia|a[ée]reo/i],
+  ['musica',/banda|dj|m[úu]sic|som|ac[úu]stic|led|moving head|grid/i],
+  ['foto',/fotograf|foto|v[íi]deo|filmagem|drone|[áa]lbum|cabine/i],
+  ['traje',/vestido|ateli[êe]|terno|traje|sapato|cabelo|maquiagem|beleza/i],
+  ['assessoria',/assessor|cerimon|celebrante|planejamento|gerente de eventos/i],
+  ['papelaria',/convite|save the date|papelaria|lembran/i],
+  ['espaco',/espa[çc]o|fazenda|serra|s[íi]tio|sal[ãa]o|gerador|climatiza|tenda|estacionamento|estrutura|su[íi]te|cozinha industrial/i]
+];
+function guessCat(txt){ let best='outros',bestN=0;
+  CAT_KW.forEach(([id,rx])=>{ const m=(txt.match(new RegExp(rx,'gi'))||[]).length; if(m>bestN){bestN=m;best=id;} });
+  return best; }
+function parseMoney(s){ s=s.replace(/\./g,'').replace(',','.'); const n=parseFloat(s); return isFinite(n)?Math.round(n):0; }
+function dtISO(d,m,y){ if(y.length===2) y='20'+y; return `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`; }
+function parseContrato(texto){
+  const clean=texto.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ');
+  const linhas=clean.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  let fornecedor=(linhas.find(l=>l.length>3 && !/R\$|\d{2}\/\d{2}|www|@|http/i.test(l))||linhas[0]||'Fornecedor').slice(0,60);
+  const moneyRx=/R?\$?\s?([\d]{1,3}(?:\.\d{3})+,\d{2}|\d{4,7}(?:,\d{2})?|\d{2,3}\.\d{3})/g;
+  let valorTotal=0;
+  const totM=clean.match(/valor\s+total[^R\d]*R?\$?\s?([\d.]+,?\d{0,2})/i);
+  if(totM) valorTotal=parseMoney(totM[1]);
+  let valores=[]; let mm; while((mm=moneyRx.exec(clean))!==null){ valores.push(parseMoney(mm[1])); }
+  valores=valores.filter(v=>v>=500);
+  if(!valorTotal && valores.length) valorTotal=Math.max(...valores);
+  let pacote=0; const pacM=clean.match(/(?:valor do pacote|pacote essencial|essencial)[^\d]{0,15}R?\$?\s?(\d{1,3}\.\d{3}|\d{4,7})(?:,\d{2})?/i);
+  if(pacM) pacote=parseMoney(pacM[1]);
+  const planos=[];
+  const pctPares=[...clean.matchAll(/(\d{1,2})\s*%\s*(entrada|entrada[^.]*?fechamento)[\s\S]{0,80}?(\d{1,3})\s*%\s*(fluxo|boleto|saldo|restante|parcel)/gi)];
+  pctPares.forEach((m,idx)=>{ const e=parseInt(m[1],10), f=parseInt(m[3],10);
+    if(e>0&&e<100) planos.push({id:String.fromCharCode(97+idx), nome:`${e}% entrada + ${f}% em boletos`, entradaPct:e, fluxoPct:f}); });
+  const seen={}; const planosU=[]; planos.forEach(p=>{ if(!seen[p.entradaPct]){seen[p.entradaPct]=1; planosU.push(p);} });
+  planosU.forEach((p,i)=>p.id=String.fromCharCode(97+i));
+  const parcelas=[];
+  linhas.forEach(l=>{
+    const money=l.match(/R?\$?\s?([\d.]{2,12},\d{2}|\d{4,7})/);
+    const dateM=l.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if(!money||!dateM) return;
+    const val=parseMoney(money[1]); if(val<200||val===valorTotal) return;
+    let rot=l.replace(/R?\$?\s?[\d.,]+/,'').replace(/\d{1,2}\/\d{1,2}\/\d{2,4}/,'').replace(/[|–—-]{1,2}/g,' ')
+            .replace(/[:\-–—|.]+$/,'').replace(/^[:\-–—|.]+/,'').trim().slice(0,40);
+    if(!rot) rot='Parcela '+(parcelas.length+1);
+    parcelas.push({rotulo:rot,valor:val,vencimento:dtISO(dateM[1],dateM[2],dateM[3]),pago:/pago|quitad/i.test(l)});
+  });
+  const extras=[];
+  const exIdx=linhas.findIndex(l=>/extra/i.test(l));
+  if(exIdx>=0){ for(let i=exIdx+1;i<linhas.length && extras.length<12;i++){ const l=linhas[i];
+    if(/valor total|forma|pagamento|validade/i.test(l)) break;
+    if(l.length>2 && l.length<60 && !/R\$/.test(l)) extras.push(l); } }
+  if(!extras.length){ const EXTRA_KW=/bartender open bar|chope open bar|decor arco de flores(?: colorido)?|decor a[ée]reo cerim[ôo]nia|decor upgrade(?: inspira[çc][ãa]o)?|doces finos(?:\s*[-–]?\s*\d+\s*unidades?)?/gi;
+    let em; while((em=EXTRA_KW.exec(clean))!==null && extras.length<12){ const t=em[0].trim().replace(/^decor\s+/i,'').replace(/\s+/g,' '); if(!extras.some(x=>x.toLowerCase()===t.toLowerCase())) extras.push(t); } }
+  const obsBits=[];
+  if(pacote) obsBits.push(`Pacote/essencial: ${brl(pacote)}.`);
+  const valM=clean.match(/validade[^\d]*(\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4})/i); if(valM) obsBits.push(`Validade da proposta: ${valM[1]}.`);
+  if(/30 dias antes/i.test(clean)) obsBits.push('Boletos mensais até 30 dias antes da festa.');
+  return {fornecedor, categoria:guessCat(clean), objeto:'', valorTotal,
+    dataAssinatura:'', pago:0, rateio:{}, planos:planosU,
+    planoEscolhido:null, fluxoMeses:defaultFluxoMeses(), parcelas, extras, obs:obsBits.join(' ')};
+}
+async function extrairPDF(file){
+  const buf=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let txt='';
+  for(let i=1;i<=pdf.numPages;i++){ const page=await pdf.getPage(i); const c=await page.getTextContent();
+    txt += c.items.map(it=>it.str).join(' ')+'\n'; }
+  return txt;
+}
+async function lerArquivo(file){
+  const st=$('#statusLeitura');
+  st.innerHTML=`<div class="aiBox"><span class="load"></span> Lendo ${esc(file.name)}…</div>`;
+  try{
+    if(file.type==='application/pdf' || /\.pdf$/i.test(file.name)){
+      const texto=await extrairPDF(file);
+      if(!texto.trim() || texto.replace(/\s/g,'').length<12){
+        st.innerHTML=`<div class="aiBox">Esse PDF parece ser digitalizado (imagem), sem texto selecionável. Abri o formulário para você lançar os dados na mão.</div>`;
+        abrirSheet(formContrato()); return;
+      }
+      const d=parseContrato(texto);
+      const resumo=[]; if(d.valorTotal) resumo.push(`valor total ${brl(d.valorTotal)}`);
+      if(d.planos.length) resumo.push(`${d.planos.length} formato(s) de pagamento`);
+      if(d.parcelas.length) resumo.push(`${d.parcelas.length} parcela(s)`);
+      st.innerHTML=`<div class="aiBox"><b>Li o PDF.</b> Identifiquei ${esc(resumo.join(', ')||'os dados principais')}. Revise e complete antes de salvar.</div>`;
+      abrirSheet(formContrato({...d,id:'c'+Date.now()}));
+    } else {
+      st.innerHTML=`<div class="aiBox">Imagens não têm texto para eu ler automaticamente. Abri o formulário para você preencher.</div>`;
+      abrirSheet(formContrato());
+    }
+  }catch(e){
+    st.innerHTML=`<div class="aiBox">Não consegui abrir o arquivo (${esc(e.message||'erro')}). Tente outro PDF ou lance na mão.</div>`;
+    abrirSheet(formContrato());
+  }
+}
+function lerTexto(txt){
+  const st=$('#statusLeitura');
+  if(!txt.trim()){ abrirSheet(formContrato()); return; }
+  const d=parseContrato(txt);
+  st.innerHTML=`<div class="aiBox"><b>Interpretei a proposta.</b> Revise os campos preenchidos e ajuste o que precisar.</div>`;
+  abrirSheet(formContrato({...d,id:'c'+Date.now()}));
+}
+/* =====================================================================
+   CONSELHO DO DIA
+===================================================================== */
+function conselho(){
+  const box=$('#conselho'); const pr=progresso(), o=totaisOrc(); const dias=diasAte(casamentoDate());
+  const pend=todas().filter(t=>['nao','andamento'].includes(stat(t.id)))
+    .map(t=>({t,d:diasAte(prazoDe(t.m))})).sort((a,b)=>a.d-b.d);
+  const atrasadas=pend.filter(x=>x.d<0);
+  const top3=pend.filter(x=>x.t.p===3).slice(0,3).map(x=>x.t.t);
+  const serra=S.contratos.find(c=>c.id==='c-serra');
+  let linhas=[];
+  linhas.push(`Faltam ${dias} dias e vocês estão com ${pr.pct}% da jornada andando (${pr.feitas} tarefas concluídas de ${pr.total}).`);
+  if(serra && !serra.planoEscolhido) linhas.push('Um passo importante: escolher o formato de pagamento da Serra dos Cristais (10/90 ou 30/70) para o fluxo de caixa ficar organizado desde já.');
+  if(pr.pct<15) linhas.push('É começo de jornada: o foco é travar data, espaço e teto de investimento. O resto se organiza a partir daí.');
+  else if(pr.pct<50) linhas.push('Vocês já saíram do papel. Mantenham o ritmo fechando os fornecedores de maior peso — foto, vídeo e traje, que ficam por fora do pacote.');
+  else if(pr.pct<80) linhas.push('Reta principal encaminhada. Agora é cuidar dos detalhes que escapam: papelaria, logística de convidados e roteiro do dia.');
+  else linhas.push('Vocês estão muito adiantados. Hora de revisar contratos, confirmar horários e cuidar do descanso de vocês.');
+  if(o.teto){ const usoPct=Math.round(o.contratado/o.teto*100);
+    if(usoPct>100) linhas.push(`Atenção ao budget: o contratado passou o teto em ${brlCurto(o.contratado-o.teto)}.`);
+    else linhas.push(`No dinheiro, ${usoPct}% do teto está comprometido e ${brlCurto(o.pago)} já foi pago. Ainda há ${brlCurto(o.teto-o.contratado)} de margem para os fornecedores que faltam.`);
+  }
+  if(atrasadas.length) linhas.push(`Há ${atrasadas.length} ${atrasadas.length===1?'tarefa que já passou':'tarefas que já passaram'} do prazo sugerido.`);
+  if(top3.length) linhas.push(`Três coisas para resolver primeiro: ${top3.join('; ')}.`);
+  box.innerHTML=`<div class="aiBox">${esc(linhas.join('\n\n'))}</div>`;
+}
+/* =====================================================================
+   EVENTOS
+===================================================================== */
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-inlinest],[data-frente],[data-goto],[data-plano],[data-planoadd],[data-planoedit],[data-planodel],[data-saveplano],[data-catadd],[data-catedit],[data-catdel],[data-savecat],[data-additem],[data-itemedit],[data-itemdel],[data-itempay],[data-saveitem],[data-pay],[data-parc],[data-delc],[data-editc],[data-savec],.tab,.fchip');
+  if(!el) return;
+  if(el.classList.contains('tab')||el.dataset.goto){
+    const v=el.dataset.view||el.dataset.goto;
+    $$('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.view===v));
+    $$('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
+    window.scrollTo({top:0,behavior:'smooth'}); return;
+  }
+  if(el.classList.contains('fchip')){ filtro=el.dataset.f; $$('.fchip').forEach(c=>c.setAttribute('aria-pressed',c===el)); renderJornada(); return; }
+  if(el.dataset.frente){ el.closest('.frente').classList.toggle('open'); return; }
+  if(el.dataset.inlinest){
+    const [id,s]=el.dataset.inlinest.split(':'); const r=reg(id);
+    r.status = (r.status===s && s!=='nao') ? 'nao' : s;
+    if(r.status==='feito') r.em=new Date().toISOString().slice(0,10);
+    salvar(); renderJornada(); renderKPIs(); renderCockpit(); return;
+  }
+  if(el.dataset.plano){ const [cid,pid]=el.dataset.plano.split(':'); escolherPlano(cid,pid); return; }
+  if(el.dataset.planoadd){ abrirSheet(formPlano(el.dataset.planoadd, null)); return; }
+  if(el.dataset.planoedit){ const [cid,pid]=el.dataset.planoedit.split(':'); abrirSheet(formPlano(cid,pid)); return; }
+  if(el.dataset.planodel){ const [cid,pid]=el.dataset.planodel.split(':');
+    if(confirm('Excluir este formato de pagamento?')) excluirPlano(cid,pid); return; }
+  if(el.dataset.saveplano){ const [cid,pid]=el.dataset.saveplano.split(':'); salvarPlano(cid,pid); return; }
+  if(el.dataset.catadd){ abrirSheet(formCategoria(null)); return; }
+  if(el.dataset.catedit){ abrirSheet(formCategoria(el.dataset.catedit)); return; }
+  if(el.dataset.catdel){ if(confirm('Excluir esta categoria do orçamento?')) excluirCategoria(el.dataset.catdel); return; }
+  if(el.dataset.savecat){ salvarCategoria(el.dataset.savecat); return; }
+  if(el.dataset.additem){ novoGastoCategoria(el.dataset.additem); return; }
+  if(el.dataset.itemedit){ const [cid,cat]=el.dataset.itemedit.split(':'); abrirSheet(formItemRateio(cid,cat)); return; }
+  if(el.dataset.itemdel){ const [cid,cat]=el.dataset.itemdel.split(':');
+    if(confirm('Remover esta linha desta categoria? (o contrato em si continua na aba Contratos)')) excluirItemRateio(cid,cat); return; }
+  if(el.dataset.itempay){ const c=S.contratos.find(x=>x.id===el.dataset.itempay);
+    if(c){ c.pago=(c.pago>=(c.valorTotal||0))?0:(c.valorTotal||0); salvar(); render(); } return; }
+  if(el.dataset.saveitem){ const [cid,cat]=el.dataset.saveitem.split(':'); salvarItemRateio(cid,cat); return; }
+  if(el.dataset.pay){
+    const [cid,i]=el.dataset.pay.split(':'); const c=S.contratos.find(x=>x.id===cid); if(!c) return;
+    if(i==='-1'){ c.pago=(c.pago>=(c.valorTotal||0))?0:(c.valorTotal||0); }
+    else if(c.parcelas&&c.parcelas[i]) c.parcelas[i].pago=!c.parcelas[i].pago;
+    salvar(); render(); return;
+  }
+  if(el.dataset.parc){ const [cid,i]=el.dataset.parc.split(':'); const c=S.contratos.find(x=>x.id===cid);
+    if(c&&c.parcelas[i]){ c.parcelas[i].pago=!c.parcelas[i].pago; salvar(); render(); } return; }
+  if(el.dataset.editc){ abrirSheet(formContrato(S.contratos.find(x=>x.id===el.dataset.editc))); return; }
+  if(el.dataset.delc){ if(confirm('Excluir este contrato?')){ S.contratos=S.contratos.filter(x=>x.id!==el.dataset.delc); salvar(); render(); toast('Contrato removido'); } return; }
+  if(el.dataset.savec){
+    const d=lerForm(el.dataset.savec); const i=S.contratos.findIndex(x=>x.id===d.id);
+    if(i>=0) S.contratos[i]=d; else S.contratos.push(d);
+    salvar(); fecharSheet(); render(); toast('Contrato salvo');
+    $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view==='contratos'));
+    $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-contratos')); return;
+  }
+});
+document.addEventListener('change', e=>{
+  if(e.target.matches('[data-com]')){ reg(e.target.dataset.com).com=e.target.value.trim(); salvar(); return; }
+  if(e.target.matches('[data-quem]')){ reg(e.target.dataset.quem).quem=e.target.value; salvar(); return; }
+  if(e.target.matches('[data-meses]')){ const c=S.contratos.find(x=>x.id===e.target.dataset.meses);
+    if(c){ c.fluxoMeses=Math.max(1,num(e.target.value)||defaultFluxoMeses());
+      if(c.planoEscolhido){ const p=c.planos.find(x=>x.id===c.planoEscolhido); if(p) c.parcelas=gerarParcelas(c,p); }
+      salvar(); render(); } return; }
+  if(e.target.matches('[data-cat]')){ S.previsto[e.target.dataset.cat]=num(e.target.value);
+    salvar(); renderOrcamento(); renderKPIs(); renderCockpit(); return; }
+});
+/* atualização ao vivo do preview no formulário de formato */
+document.addEventListener('input', e=>{
+  if(e.target.id==='pl_ent'||e.target.id==='pl_flu'){
+    const ent=num($('#pl_ent').value); let flu=num($('#pl_flu').value); if(!flu) flu=100-ent;
+    const prev=$('#pl_preview'); if(prev) prev.textContent=`Resultado: ${ent}% de entrada + ${flu}% em boletos mensais.`;
+  }
+});
+function bind(id,fn){ const el=$('#'+id); if(el) el.onclick=fn; }
+bind('temaBtn',()=>{ S.config.tema=S.config.tema==='dia'?'noite':'dia';
+  document.documentElement.setAttribute('data-tema',S.config.tema);
+  $('#temaBtn').textContent=S.config.tema==='dia'?'☾':'☀'; salvar(); });
+bind('lockBtn',()=>bloquear());
+bind('btnConselho',conselho);
+$('#factLocal').onclick=editarFatos; $('#factData').onclick=editarFatos;
+bind('btnSalvarTeto',()=>{ S.config.teto=num($('#inpTeto').value);
+  getCats().forEach(c=>{ if(S.previsto[c[0]]==null) S.previsto[c[0]]=Math.round(S.config.teto*c[2]/100); });
+  salvar(); render(); toast('Teto salvo e distribuído'); });
+bind('btnRedistribuir',()=>{ S.config.teto=num($('#inpTeto').value)||S.config.teto;
+  getCats().forEach(c=>S.previsto[c[0]]=Math.round(S.config.teto*c[2]/100));
+  salvar(); render(); toast('Redistribuído pelo padrão de mercado'); });
+const dz=$('#dropZone');
+if(dz){ dz.onclick=()=>$('#fileInput').click();
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
+  dz.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) lerArquivo(f); });
+}
+$('#fileInput').onchange=e=>{ if(e.target.files[0]) lerArquivo(e.target.files[0]); e.target.value=''; };
+bind('btnManual',()=>abrirSheet(formContrato()));
+bind('btnColar',()=>{
+  abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Colar a proposta</h2><button class="x" data-close>×</button></div>
+  <div class="hint">Cole o texto do orçamento, do e-mail ou da conversa. Identifico fornecedor, valor, formas de pagamento e parcelas.</div>
+  <div class="field"><textarea id="colaTxt" style="min-height:180px" placeholder="Cole aqui"></textarea></div>
+  <div class="btnRow"><button class="btn acc wide" id="btnLerCola">Ler e preencher</button></div>`);
+  setTimeout(()=>{ $('#btnLerCola').onclick=()=>{ const t=$('#colaTxt').value; fecharSheet(); lerTexto(t); }; },20);
+});
+bind('btnCopiarSvg',async()=>{ const svg=SVG_EXPORT();
+  try{ await navigator.clipboard.writeText(svg); toast('SVG copiado. Cole em um arquivo .svg'); }
+  catch(e){ abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Monograma em SVG</h2><button class="x" data-close>×</button></div>
+    <div class="field"><textarea style="min-height:220px" readonly>${esc(svg)}</textarea></div>`); } });
+bind('btnNovaTarefa',()=>{
+  abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Nova tarefa</h2><button class="x" data-close>×</button></div>
+  <div class="field"><label>O que precisa ser feito</label><input id="nt_t"></div>
+  <div class="two">
+    <div class="field"><label>Pilar</label><select id="nt_f">${FRENTES.map(f=>`<option value="${f[0]}">${f[2]}</option>`).join('')}</select></div>
+    <div class="field"><label>Prioridade</label><select id="nt_p"><option value="3">Alta</option><option value="2" selected>Média</option><option value="1">Baixa</option></select></div>
+  </div>
+  <div class="field"><label>Quantos meses antes do casamento</label><input id="nt_m" inputmode="decimal" value="6"></div>
+  <div class="field"><label>Nota</label><input id="nt_n"></div>
+  <div class="btnRow"><button class="btn acc wide" id="nt_save">Adicionar</button></div>`);
+  setTimeout(()=>{ $('#nt_save').onclick=()=>{ const t=$('#nt_t').value.trim(); if(!t) return;
+    S.extras.push({id:'x'+Date.now(),f:$('#nt_f').value,t,m:parseFloat($('#nt_m').value.replace(',','.'))||6,p:+$('#nt_p').value,n:$('#nt_n').value.trim()});
+    salvar(); fecharSheet(); render(); toast('Tarefa adicionada'); }; },20);
+});
+bind('btnSalvarConfig',()=>{
+  Object.assign(S.config,{ data:$('#inpData').value||S.config.data, local:$('#inpLocal').value.trim(),
+    n1:$('#inpN1').value.trim()||'Vanessa', n2:$('#inpN2').value.trim()||'Thiago',
+    convidados:num($('#inpConvidados').value)||120, assessoria:$('#inpAssessoria').value.trim() });
+  salvar(); render(); toast('Salvo'); });
+bind('btnExportar',async()=>{ const t=JSON.stringify(S);
+  try{ await navigator.clipboard.writeText(t); toast('Dados copiados'); }
+  catch(e){ abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Seus dados</h2><button class="x" data-close>×</button></div>
+    <div class="field"><textarea style="min-height:220px" readonly>${esc(t)}</textarea></div>`); } });
+bind('btnImportar',()=>{
+  abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Restaurar</h2><button class="x" data-close>×</button></div>
+  <div class="hint">Cole a cópia guardada. Isso substitui tudo que está salvo agora nesta conta.</div>
+  <div class="field"><textarea id="imp" style="min-height:180px"></textarea></div>
+  <div class="btnRow"><button class="btn acc wide" id="impGo">Restaurar</button></div>`);
+  setTimeout(()=>{ $('#impGo').onclick=()=>{ try{ S=JSON.parse($('#imp').value); (S.contratos||[]).forEach(dedupPlanos); salvar(); fecharSheet(); syncAjustes(); aplicarTema(); render(); toast('Restaurado'); }
+    catch(e){ toast('Esse texto não parece uma cópia válida'); } }; },20);
+});
+bind('btnZerar',()=>{
+  abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Apagar tudo</h2><button class="x" data-close>×</button></div>
+  <div class="hint">Marcações, comentários, contratos e valores serão perdidos. O app volta com a proposta da Serra pré-carregada. Não dá para desfazer.</div>
+  <div class="btnRow"><button class="btn ghost" data-close>Cancelar</button>
+  <button class="btn" id="zeraGo" style="background:var(--rose);color:#fff">Apagar mesmo assim</button></div>`);
+  setTimeout(()=>{ $('#zeraGo').onclick=async()=>{ const tema=S.config.tema;
+    S=estadoInicial(); S.config.tema=tema;
+    await store.del(CHAVE); await store.set(CHAVE,JSON.stringify(S)); fecharSheet(); syncAjustes(); render(); toast('Tudo limpo'); }; },20);
+});
+bind('btnTrocarPin',()=>{ if(confirm('Vamos criar um novo PIN. Seus dados continuam salvos.')){ bloquear(); renderGateSetup(); } });
+bind('btnSair',()=>bloquear());
+/* =====================================================================
+   TEMA / SYNC / START
+===================================================================== */
+function aplicarTema(){ document.documentElement.setAttribute('data-tema',S.config.tema||'dia');
+  $('#temaBtn').textContent=(S.config.tema||'dia')==='dia'?'☾':'☀'; }
+function syncAjustes(){
+  $('#inpData').value=S.config.data; $('#inpLocal').value=S.config.local;
+  $('#inpN1').value=S.config.n1; $('#inpN2').value=S.config.n2;
+  $('#inpConvidados').value=S.config.convidados; $('#inpAssessoria').value=S.config.assessoria;
+  $('#markBigHolder').innerHTML=monogramaSVG('markBig');
+  if(AUTH) $('#contaInfo').innerHTML=`Perfil <b>${esc(AUTH.nome)}</b> · criado em ${new Date(AUTH.criado).toLocaleDateString('pt-BR')}. Tudo é salvo automaticamente neste dispositivo, protegido pelo seu PIN.`;
+}
+function bloquear(){ appEl.classList.remove('on'); gate.classList.add('on'); renderGateLogin(); }
+async function abrirApp(novo){
+  CHAVE='casamento:estado:v4';
+  if(novo){ S=estadoInicial(); await store.set(CHAVE,JSON.stringify(S)); }
+  else { await carregarDados(); }
+  aplicarTema(); syncAjustes(); render();
+  const f=document.querySelector('.frente'); if(f) f.classList.add('open');
+  gate.classList.remove('on'); appEl.classList.add('on');
+  window.scrollTo({top:0});
+}
+(async()=>{
+  try{ const raw=await store.get(AUTH_KEY); if(raw) AUTH=JSON.parse(raw); }catch(e){}
+  gate.classList.add('on');
+  if(AUTH && AUTH.pinHash) renderGateLogin(); else renderGateSetup();
+})();
+</script>
+</body>
+</html>
