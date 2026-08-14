@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300..900;1,400..700&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --paper:#F7F3EC; --paper2:#FFFFFF; --paper3:#F2ECE1; --paper4:#FBF8F2;
@@ -551,7 +552,7 @@ nav.tabs{position:sticky; top:0; z-index:40; margin-top:20px;
       <div class="cardTitle">Conta &amp; acesso</div>
       <div class="hint" id="contaInfo">—</div>
       <div class="btnRow">
-        <button class="btn ghost" id="btnTrocarPin">Trocar o PIN</button>
+        <button class="btn ghost" id="btnTrocarPin">Trocar a senha</button>
         <button class="btn ghost" id="btnSair">Bloquear agora</button>
       </div>
     </div>
@@ -575,6 +576,10 @@ nav.tabs{position:sticky; top:0; z-index:40; margin-top:20px;
 <div class="sheet" id="sheet"><div class="veil" data-close></div><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast"></div>
 <script>
+/* ===== Supabase ===== */
+const SB_URL = 'https://vdrjgnxrmoaucekhjgit.supabase.co';
+const SB_KEY = 'sb_publishable_5PzUDajrLtmwq5bdqBtt_A_mMyK8Fsh';
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:true, autoRefreshToken:true } });
 function monogramaSVG(cls){
   const id = 'mg'+Math.random().toString(36).slice(2,7);
   return `<svg class="${cls}" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monograma V e T">
@@ -627,80 +632,72 @@ const IC = {
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
 };
 const store = {
-  async get(k){ try{ if(window.storage && window.storage.get){ const r=await window.storage.get(k); return (r&&r.value!=null)?r.value:null; } }catch(e){}
-    try{ return localStorage.getItem(k); }catch(e){ return null; } },
-  async set(k,v){ try{ if(window.storage && window.storage.set){ await window.storage.set(k,v); return; } }catch(e){}
-    try{ localStorage.setItem(k,v); }catch(e){} },
-  async del(k){ try{ if(window.storage && window.storage.delete){ await window.storage.delete(k); return; } }catch(e){}
-    try{ localStorage.removeItem(k); }catch(e){} }
+  async get(k){
+    try{
+      const { data, error } = await sb.from('kv').select('valor').eq('chave', k).maybeSingle();
+      if(error) throw error;
+      return (data && data.valor != null) ? JSON.stringify(data.valor) : null;
+    }catch(e){ console.error('store.get', e); return null; }
+  },
+  async set(k, v){
+    try{
+      const valor = (typeof v === 'string') ? JSON.parse(v) : v;
+      const { error } = await sb.from('kv').upsert({ chave:k, valor }, { onConflict:'chave' });
+      if(error) throw error;
+    }catch(e){ console.error('store.set', e); }
+  },
+  async del(k){
+    try{ await sb.from('kv').delete().eq('chave', k); }catch(e){ console.error('store.del', e); }
+  }
 };
-const AUTH_KEY = 'casamento:auth:v4';
 let AUTH = null, CHAVE = '';
-function hashPin(p){ let h=5381; const s='vt:'+p; for(let i=0;i<s.length;i++){ h=((h<<5)+h)+s.charCodeAt(i); h|=0; } return String(h>>>0); }
 const gate=document.getElementById('gate'), gateCard=document.getElementById('gateCard'), appEl=document.getElementById('app');
-let pinBuffer='', pinMode='login', pinTmp='';
-function pinDotsHTML(){ return '<div class="pinRow">'+[0,1,2,3].map(i=>`<div class="pinDot ${i<pinBuffer.length?'on':''}"></div>`).join('')+'</div>'; }
-function keypadHTML(){
-  const keys=['1','2','3','4','5','6','7','8','9','apagar','0','ok'];
-  return '<div class="keys">'+keys.map(k=>{
-    if(k==='apagar') return `<button class="key fn" data-k="del">apagar</button>`;
-    if(k==='ok') return `<button class="key fn" data-k="ok">OK</button>`;
-    return `<button class="key" data-k="${k}">${k}</button>`;
-  }).join('')+'</div>';
-}
+
 function shrinkMark(){ setTimeout(()=>{ const el=document.querySelector('#markMini .mark'); if(el){el.style.width='96px';el.style.height='96px';el.style.margin='0 auto';} },10); }
-function renderGateSetup(){
-  pinMode='setup1'; pinBuffer=''; pinTmp='';
+
+function renderGateLogin(msg){
+  gate.classList.add('on');
   gateCard.innerHTML = `
     <div id="markMini">${monogramaSVG('mark')}</div>
     <div class="serif" style="font-size:30px">Vanessa <em>&amp;</em> Thiago</div>
-    <div class="gateSub">Bem-vindos ao cockpit do casamento de vocês. Criem um PIN de 4 dígitos para guardar tudo com segurança neste dispositivo.</div>
-    <div class="gateField"><label>Como querem ser chamados</label><input id="setupNome" value="Vanessa & Thiago" autocomplete="off"></div>
-    <div style="margin-top:18px;font-size:12px;font-weight:700;color:var(--inkSoft)" id="setupStep">Escolham um PIN de 4 dígitos</div>
-    ${pinDotsHTML()}
-    <div class="gateErr" id="gateErr"></div>
-    ${keypadHTML()}`;
+    <div class="gateSub">Entre com seu e-mail e senha para abrir o cockpit.</div>
+    <div class="gateField"><label>E-mail</label><input id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="voce@email.com"></div>
+    <div class="gateField"><label>Senha</label><input id="loginSenha" type="password" autocomplete="current-password" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"></div>
+    <div class="gateErr" id="gateErr">${msg?esc(msg):''}</div>
+    <div class="btnRow"><button class="btn acc wide" id="loginBtn">Entrar</button></div>
+    <div class="gateSwitch" id="gateForgot">Esqueci minha senha</div>`;
   shrinkMark();
+  const emailEl=document.getElementById('loginEmail'), senhaEl=document.getElementById('loginSenha');
+  const go=()=>fazerLogin(emailEl.value.trim(), senhaEl.value);
+  document.getElementById('loginBtn').onclick=go;
+  senhaEl.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+  emailEl.addEventListener('keydown',e=>{ if(e.key==='Enter') senhaEl.focus(); });
+  setTimeout(()=>emailEl.focus(),60);
 }
-function renderGateLogin(){
-  pinMode='login'; pinBuffer='';
-  gateCard.innerHTML = `
-    <div id="markMini">${monogramaSVG('mark')}</div>
-    <div class="serif" style="font-size:30px">${esc(AUTH.nome||'Vanessa & Thiago')}</div>
-    <div class="gateSub">Digite o PIN para abrir o cockpit.</div>
-    ${pinDotsHTML()}
-    <div class="gateErr" id="gateErr"></div>
-    ${keypadHTML()}
-    <div class="gateSwitch" id="gateForgot">Esqueci meu PIN</div>`;
-  shrinkMark();
+/* compat: chamadas antigas de setup caem no login */
+function renderGateSetup(){ renderGateLogin(); }
+
+async function fazerLogin(email, senha){
+  const err=document.getElementById('gateErr');
+  if(!email || !senha){ if(err) err.textContent='Preencha e-mail e senha.'; return; }
+  const btn=document.getElementById('loginBtn'); if(btn){ btn.disabled=true; btn.textContent='Entrando\u2026'; }
+  try{
+    const { error } = await sb.auth.signInWithPassword({ email, password:senha });
+    if(error){ if(err) err.textContent='E-mail ou senha incorretos.'; if(btn){ btn.disabled=false; btn.textContent='Entrar'; } return; }
+    await abrirApp();
+  }catch(e){ if(err) err.textContent='N\u00e3o foi poss\u00edvel conectar. Tente de novo.'; if(btn){ btn.disabled=false; btn.textContent='Entrar'; } }
 }
-function refreshDots(){ const r=gateCard.querySelector('.pinRow'); if(r) r.outerHTML=pinDotsHTML(); }
-async function pinComplete(){
-  if(pinMode==='login'){
-    if(hashPin(pinBuffer)===AUTH.pinHash){ pinBuffer=''; await abrirApp(); }
-    else { document.getElementById('gateErr').textContent='PIN incorreto. Tente de novo.'; pinBuffer=''; refreshDots(); }
-  } else if(pinMode==='setup1'){
-    pinTmp=pinBuffer; pinBuffer=''; pinMode='setup2';
-    document.getElementById('setupStep').textContent='Confirme o PIN'; document.getElementById('gateErr').textContent=''; refreshDots();
-  } else if(pinMode==='setup2'){
-    if(pinBuffer===pinTmp){
-      const nome=(document.getElementById('setupNome')||{}).value || 'Vanessa & Thiago';
-      AUTH={nome:nome.trim()||'Vanessa & Thiago', pinHash:hashPin(pinBuffer), criado:new Date().toISOString()};
-      await store.set(AUTH_KEY, JSON.stringify(AUTH)); pinBuffer=''; await abrirApp(true);
-    } else {
-      document.getElementById('gateErr').textContent='Os PINs não bateram. Vamos de novo.'; pinBuffer=''; pinMode='setup1';
-      document.getElementById('setupStep').textContent='Escolham um PIN de 4 dígitos'; pinTmp=''; refreshDots();
-    }
-  }
-}
+
 gate.addEventListener('click', async e=>{
-  if(e.target.id==='gateForgot'){ if(confirm('Redefinir o PIN apaga o acesso atual, mas mantém seus dados salvos. Continuar?')) renderGateSetup(); return; }
-  const k=e.target.closest('[data-k]'); if(!k) return;
-  const v=k.dataset.k;
-  if(v==='del'){ pinBuffer=pinBuffer.slice(0,-1); refreshDots(); return; }
-  if(v==='ok'){ if(pinBuffer.length===4) pinComplete(); return; }
-  if(pinBuffer.length<4){ pinBuffer+=v; refreshDots(); if(pinBuffer.length===4) setTimeout(pinComplete,140); }
+  if(e.target.id==='gateForgot'){
+    const email=((document.getElementById('loginEmail')||{}).value||'').trim();
+    const err=document.getElementById('gateErr');
+    if(!email){ if(err) err.textContent='Digite seu e-mail acima e toque de novo em \u201cEsqueci minha senha\u201d.'; return; }
+    try{ await sb.auth.resetPasswordForEmail(email); toast('Enviamos um link de redefini\u00e7\u00e3o para seu e-mail.'); }
+    catch(er){ toast('N\u00e3o foi poss\u00edvel enviar o link agora.'); }
+  }
 });
+
 const FRENTES = [
   ['fund','FD','Fundações','Data, teto, convidados e quem cuida do quê','lav'],
   ['loc','CN','Cenário','A fazenda e toda a estrutura que o campo exige','ocean'],
@@ -1842,8 +1839,16 @@ bind('btnZerar',()=>{
     S=estadoInicial(); S.config.tema=tema;
     await store.del(CHAVE); await store.set(CHAVE,JSON.stringify(S)); fecharSheet(); syncAjustes(); render(); toast('Tudo limpo'); }; },20);
 });
-bind('btnTrocarPin',()=>{ if(confirm('Vamos criar um novo PIN. Seus dados continuam salvos.')){ bloquear(); renderGateSetup(); } });
-bind('btnSair',()=>bloquear());
+bind('btnTrocarPin',()=>{
+  abrirSheet(`<div class="panelHead"><h2 style="font-size:19px;font-weight:800">Trocar a senha</h2><button class="x" data-close>\u00d7</button></div>
+  <div class="hint">Defina uma nova senha para <b>${esc((AUTH&&AUTH.email)||'sua conta')}</b>. M\u00ednimo de 6 caracteres.</div>
+  <div class="field"><label>Nova senha</label><input id="novaSenha" type="password" autocomplete="new-password"></div>
+  <div class="btnRow"><button class="btn acc wide" id="senhaGo">Salvar nova senha</button></div>`);
+  setTimeout(()=>{ $('#senhaGo').onclick=async()=>{ const nv=$('#novaSenha').value; if(!nv||nv.length<6){ toast('A senha precisa de ao menos 6 caracteres.'); return; }
+    try{ const { error }=await sb.auth.updateUser({ password:nv }); if(error) throw error; fecharSheet(); toast('Senha atualizada.'); }
+    catch(e){ toast('N\u00e3o foi poss\u00edvel trocar a senha agora.'); } }; },20);
+});
+bind('btnSair',async()=>{ try{ await sb.auth.signOut(); }catch(e){} bloquear(); });
 /* =====================================================================
    TEMA / SYNC / START
 ===================================================================== */
@@ -1854,22 +1859,25 @@ function syncAjustes(){
   $('#inpN1').value=S.config.n1; $('#inpN2').value=S.config.n2;
   $('#inpConvidados').value=S.config.convidados; $('#inpAssessoria').value=S.config.assessoria;
   $('#markBigHolder').innerHTML=monogramaSVG('markBig');
-  if(AUTH) $('#contaInfo').innerHTML=`Perfil <b>${esc(AUTH.nome)}</b> · criado em ${new Date(AUTH.criado).toLocaleDateString('pt-BR')}. Tudo é salvo automaticamente neste dispositivo, protegido pelo seu PIN.`;
+  if(AUTH) $('#contaInfo').innerHTML=`Conectado como <b>${esc((AUTH&&AUTH.email)||AUTH.nome)}</b>. Tudo é salvo automaticamente na nuvem (Supabase) e sincroniza entre vocês dois.`;
 }
 function bloquear(){ appEl.classList.remove('on'); gate.classList.add('on'); renderGateLogin(); }
-async function abrirApp(novo){
+async function abrirApp(){
   CHAVE='casamento:estado:v4';
-  if(novo){ S=estadoInicial(); await store.set(CHAVE,JSON.stringify(S)); }
-  else { await carregarDados(); }
+  try{ const { data:{ user } } = await sb.auth.getUser(); if(user) AUTH={ nome:(user.email||'').split('@')[0], email:user.email, criado:user.created_at }; }catch(e){}
+  await carregarDados();
   aplicarTema(); syncAjustes(); render();
   const f=document.querySelector('.frente'); if(f) f.classList.add('open');
   gate.classList.remove('on'); appEl.classList.add('on');
   window.scrollTo({top:0});
 }
 (async()=>{
-  try{ const raw=await store.get(AUTH_KEY); if(raw) AUTH=JSON.parse(raw); }catch(e){}
   gate.classList.add('on');
-  if(AUTH && AUTH.pinHash) renderGateLogin(); else renderGateSetup();
+  try{
+    const { data:{ session } } = await sb.auth.getSession();
+    if(session){ await abrirApp(); } else { renderGateLogin(); }
+  }catch(e){ renderGateLogin(); }
+  sb.auth.onAuthStateChange((event)=>{ if(event==='SIGNED_OUT'){ appEl.classList.remove('on'); renderGateLogin(); } });
 })();
 </script>
 </body>
